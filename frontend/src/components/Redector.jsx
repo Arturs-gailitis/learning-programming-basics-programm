@@ -30,6 +30,9 @@ function Redector({ text, setText }) {
       // iegūst redektora objektu
       const redector = event.currentTarget
 
+      // iegūst kursora pozīciju skatoties indentāciju
+      const cursorOriginalPosition = redector.selectionStart + 2
+
       // dabū tekstu pirms indentācijas un arī pēc tās
       const startText = text.slice(0, redector.selectionStart)
       const endText = text.slice(redector.selectionEnd)
@@ -38,6 +41,11 @@ function Redector({ text, setText }) {
       const newText = startText.concat("  ", endText)
 
       setText(newText)
+
+      // saglabā kursora pozīciju pēc tab pogas nospiešanas
+      requestAnimationFrame(() =>
+        redector.setSelectionRange(cursorOriginalPosition, cursorOriginalPosition)
+      )
 
     } 
   }
