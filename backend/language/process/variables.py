@@ -196,7 +196,10 @@ def isListElement(variable: str, var: dict) -> bool:
     pārbauda vai teksts norāda uz eksistējoša masīva elementu
     """
 
-    if "[" not in variable and "]" not in variable:
+    startBracketCount = variable.count("[")
+    endBracketCount = variable.count("]")
+
+    if (startBracketCount != 1 and endBracketCount != 1) or variable.endswith("]") == False:
         return False
 
     name = variable.split("[")[0]

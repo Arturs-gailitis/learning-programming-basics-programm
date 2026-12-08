@@ -1,4 +1,4 @@
-from process.variables import getListElement, isListElement
+from process.variables import getListElement, isListElement, getListElement
 
 def math(line: str, var: dict, returnLine = False) -> None | str:
 
@@ -23,6 +23,8 @@ def math(line: str, var: dict, returnLine = False) -> None | str:
         notConcatinationSimbols = False
 
         for a in action:
+
+            a = a.strip()
             
             # pārbauda vai ir atsevišķi simboli, kuri neatiecās uz teksta savienošanu
             if a == "-" or a == "*" or a == "/":
@@ -31,8 +33,11 @@ def math(line: str, var: dict, returnLine = False) -> None | str:
             
             if notConcatinationSimbols == False:
 
+                # paskatās vai masīva elements būs kā teksts 
+                isListForConcatination = isListElement(a, var) and isinstance(getListElement(a, var), str)
+
                 # Pārbauda vai šajā darbībā ir vienkārš string teksts, vai arī mainīgais kuram vērtība ir string
-                if '"' in line or (a in var and isinstance(var[a], str)):
+                if '"' in line or (a in var and isinstance(var[a], str)) or isListForConcatination == True:
                     
                     concatination(firstPart, action, var)
                     return
@@ -252,9 +257,12 @@ def concatination(firstPart: list, action: list[str], var: dict) -> None:
 
         a = a.strip()
 
+        if isListElement(a, var) == True:
+            result = result + str(getListElement(a, var))
+
         # pārbauda vai fragments ir vērtības nosaukums
         if a in var:
-            result = result + var[a]
+            result = result + str(var[a])
         
         # pārbauda vai fragments ir teksts
         if '"' in a:
