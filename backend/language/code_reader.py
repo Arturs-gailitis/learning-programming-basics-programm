@@ -120,6 +120,14 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
                     continue
                 elif keyword == "beidz":
                     break
+                elif isinstance(keyword, tuple) and keyword[0] == "atgriezt":
+
+                    iteration = getIteration(lineObjects, variable, value=True)
+                    variable.pop(iteration)
+
+                    removeLocalVariables(variable, savedVariables)
+
+                    return keyword
 
             # izdzēš iterācijas mainīgo kad beidzās cikls
             iteration = getIteration(lineObjects, variable, value=True)
@@ -154,6 +162,11 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
                     continue
                 elif keyword == "beidz":
                     break
+                elif isinstance(keyword, tuple) and keyword[0] == "atgriezt":
+
+                    removeLocalVariables(variable, whileSavedVariables)
+                    
+                    return keyword
 
             removeLocalVariables(variable, whileSavedVariables)
 
