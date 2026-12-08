@@ -4,21 +4,59 @@ function DataInfo({ data }) {
     
     let tableRows = []
 
+    // pārtiasa priekš datu informācijas tabulas pareizā bool pseidokoda sintaksē
+    function formatingBool(value, type) {
+
+        if (type == "loģiskais") {
+            
+            const result = value ? "patiess" : "nepatiess"
+
+            return String(result)
+
+        } else if (type == "saraksts") {
+
+            let changedArray = []
+            let result = ""
+
+            for (let i = 0; i < value.length; i++) {
+
+                const valueType = typeof value[i]
+
+                if (valueType == "boolean") {
+                    changedArray.push(value[i] ? "patiess" : "nepatiess")
+                } else {
+                    changedArray.push(value[i])
+                }
+            }
+
+            for (let i = 0; i < changedArray.length; i++) {
+
+                if (i == 0) {
+                    result = "[" + String(changedArray[i])
+                } else {
+                    result = result + ", " + String(changedArray[i]) 
+                }
+            }
+
+            result = result + "]"
+
+            return result
+        }
+
+        return String(value)
+    }
+
     for (const name in data) {
 
-        let value = String(data[name][0])
+        let value = data[name][0]
         const dataType = data[name][1]
 
-        if (value == 'true' && dataType == 'loģiskais') {
-            value = 'patiess'
-        } else if (value == 'false' && dataType == 'loģiskais') {
-            value = 'nepatiess'
-        }
+        const changedValue = formatingBool(value, dataType)
 
         tableRows.push(
             <tr key={name}>
                 <td>{name}</td>
-                <td>{value}</td>
+                <td>{changedValue}</td>
                 <td>{dataType}</td>
             </tr>
         )

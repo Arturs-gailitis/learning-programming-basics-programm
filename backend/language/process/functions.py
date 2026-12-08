@@ -95,6 +95,27 @@ def changingBool(value: Any) -> str | int | float | list:
         else:
             return "nepatiess"
 
+    elif isinstance(value, list):
+
+        changedArray = []
+        result = ""
+
+        for v in value:
+
+            if isinstance(v, bool):
+                changedArray.append(changingBool(v))
+            else:
+                changedArray.append(v)
+
+        for i in range(len(changedArray)):
+
+            if i == 0:
+                result = str(changedArray[i])
+            else:
+                result = result + ", " + str(changedArray[i])
+
+        return "[" + result + "]"
+
     else:
         return value
 
