@@ -7,6 +7,10 @@ function Console({codeResult}) {
     // pārtaisa rezultātu no masīva uz string
     function fixResultFormat(result) {
 
+        if (resultLenght == 0) {
+            return ""
+        }
+
         let resultText = result[0];
 
         for (let i = 1; i < resultLenght; i++) {
