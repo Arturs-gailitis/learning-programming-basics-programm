@@ -10,7 +10,7 @@ import { postCode } from '../API/apiConnection'
 
 import '../style/Tools.css'
 
-function Tools({ text, setText, setCodeResult, setCodeData, setTutorialState}) {
+function Tools({ text, setText, setCodeResult, setCodeData, setTutorialState, setErrorText}) {
 
     const fileInput = useRef(null)
 
@@ -20,13 +20,15 @@ function Tools({ text, setText, setCodeResult, setCodeData, setTutorialState}) {
         
         setCodeResult(APIResult.result)
         setCodeData(APIResult.data)
+        setErrorText(APIResult.error)
     }
 
-    // nospiežot tiek izdzēsts koda teksts un rezultāts
+    // nospiežot tiek izdzēsts koda teksts, resultāts un kļūdu ziņojums
     function clearText() {
         setText('')
         setCodeResult([''])
         setCodeData({})
+        setErrorText('')
     }
 
     // iegūst kodu no .txt faila

@@ -1,6 +1,6 @@
 import '../style/Console.css'
 
-function Console({codeResult}) {
+function Console({codeResult, errorText}) {
 
     const resultLenght = codeResult.length
 
@@ -23,7 +23,11 @@ function Console({codeResult}) {
     return (
         <main className='Console'>
             <div id='Header'>Konsole</div>
-            <textarea value={fixResultFormat(codeResult)} className='TextArea' readOnly wrap='off'></textarea>
+            {errorText.trim() == '' ? (
+                <textarea value={fixResultFormat(codeResult)} className='TextArea' readOnly wrap='off'></textarea>
+            ) : (
+                <textarea value={errorText} className='TextArea Error' readOnly wrap='off'></textarea>
+            )}
         </main>
     )
 }

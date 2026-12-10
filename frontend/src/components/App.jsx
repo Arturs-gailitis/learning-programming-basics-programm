@@ -14,6 +14,7 @@ function MainApp() {
   const [text, setText] = useState('')
   const [codeResult, setCodeResult] = useState([])
   const [codeData, setCodeData] = useState({})
+  const [errorText, setErrorText] = useState('')
 
   // priekš statusa maiņas programmā
   const [tutorialState, setTutorialState] = useState(false)
@@ -24,12 +25,12 @@ function MainApp() {
         <Tutorial setTutorialState={setTutorialState}/>
       ) : (
       <>
-        <Tools text={text} setText={setText} setCodeResult={setCodeResult} setCodeData={setCodeData} setTutorialState={setTutorialState}/>
+        <Tools text={text} setText={setText} setCodeResult={setCodeResult} setCodeData={setCodeData} setTutorialState={setTutorialState} setErrorText={setErrorText}/>
         <div id='redectorLayout'>
           <Redector text={text} setText={setText} />
           <DataInfo data={codeData} />
         </div>
-        <Console codeResult={codeResult} />
+        <Console codeResult={codeResult} errorText={errorText} />
       </>
       )}
     </main>

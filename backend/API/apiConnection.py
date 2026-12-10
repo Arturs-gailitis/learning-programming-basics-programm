@@ -1,4 +1,4 @@
-from language.code_reader import readFile, getPrintedResult, createVariableInfo
+from language.code_reader import readFile, getPrintedResult, createVariableInfo, getError, getErrorLine
 from language.codeWritter import writeCode, deleteCode
 
 from fastapi import FastAPI
@@ -37,6 +37,13 @@ def main() -> FastAPI:
 
         readFile()
 
+        error = getError()
+        errorMessage = ""
+
+        if error["errorStatuss"] == True:
+
+            errorMessage = str(error["errorIndex"] + 1) + ". ir uzrakstīs nepareizi. Sāc skatīties šeit: " + getErrorLine(error["errorIndex"]).strip()
+
         result = getPrintedResult()
 
         variableInfo = createVariableInfo()
@@ -45,7 +52,8 @@ def main() -> FastAPI:
 
         return {
             "result": result,
-            "data": variableInfo
+            "data": variableInfo,
+            "error": errorMessage
         }
 
     return mainAPI

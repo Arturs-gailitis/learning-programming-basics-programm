@@ -18,6 +18,10 @@ COMPARISON_OPERATORS = ["un", "vai", "vienads", "nevienads", "lielaks", "mazaks"
 variable = {}
 functions = []
 printedResult = []
+error = {
+    "errorStatuss": False,
+    "errorIndex": 0
+}
 
 def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, special = False) -> None | str | tuple [str, Any]:
 
@@ -41,6 +45,8 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
 
     # iterē cauri dotajām koda rindām
     while index < endIndex:
+
+        error["errorIndex"] = index
 
         line = codeLines[index]
 
@@ -288,6 +294,8 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
             index = functionEnd + 1
             continue
 
+        raise Exception()
+
 def readFile(testfile = False) -> None:
 
     """
@@ -305,6 +313,9 @@ def readFile(testfile = False) -> None:
     variable.clear()
     functions.clear()
     printedResult.clear()
+
+    error["errorStatuss"] = False
+    error["errorIndex"] = 0
         
     # atver latviskoto koda failu lasīšanas režīmā
     with open(filepath, "r", encoding="utf-8") as file:
@@ -312,7 +323,10 @@ def readFile(testfile = False) -> None:
         # izlasa visas rindas
         lines = file.readlines()
 
-        readCode(lines)
+        try:
+            readCode(lines)
+        except:
+            error["errorStatuss"] = True
 
 def getPrintedResult() -> list:
 
@@ -320,6 +334,13 @@ def getPrintedResult() -> list:
         var iegūt globālo printējamo rezultātu
     """
     return printedResult
+
+def getError() -> dict[str, bool | int]:
+    
+    """
+        var iegūt globālo error kļūdas struktūru
+    """
+    return error
 
 def getCodeFilePath(fileName: str) -> Path:
 
@@ -334,8 +355,28 @@ def getCodeFilePath(fileName: str) -> Path:
 
     return file
 
+def getErrorLine(lineNumber: int) -> str:
+    
+    """
+        iegūst konkrēto kļūdaino rindu
+    """
+
+    path = getCodeFilePath("realCode.txt")
+
+    with open(path, "r", encoding="utf-8") as file:
+
+        lines = file.readlines()
+
+        errorLine = lines[lineNumber]
+
+    return errorLine
+
 
 def createVariableInfo() -> dict[str, list[Any]]:
+
+    """
+        iegūst informāciju par katru mainīgo
+    """
 
     variableInfo = {}
 

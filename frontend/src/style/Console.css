@@ -47,3 +47,7 @@
 .TextArea:focus {
   outline: 0;
 }
+
+.Error {
+    color:red;
+}
