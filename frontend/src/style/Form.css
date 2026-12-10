@@ -1,0 +1,90 @@
+/* atbild par pašu formas objektu */
+.Form {
+    justify-self: center;
+    margin-top: 5%;
+    color: black;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* atbild par formas objekta iekšpusi */
+.FormArea {
+    width: 100%;
+    max-width: 400vw;
+    box-sizing: border-box;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    padding-left: 24px;
+    padding-right: 24px;
+    border: 2px solid lightgray;
+    border-radius: 8px;
+    color: grey
+}
+
+/* atbild par formas virsrakstu */
+.formTitle {
+    margin-top: -10px;
+    margin-bottom: 15px;
+    padding-bottom: 14px;
+    padding-right: 25px;
+    border-bottom: 2px solid lightgray;
+    font-size: 20px;
+    font-weight: normal;
+    text-align: center;
+}
+
+/* atbild par formas kļūdu tekstu */
+.formErrorText {
+    color: red;
+    justify-self: center;
+}
+
+/* atbild par formas ievades nosaukumu */
+.formLabel {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+/* atbild par formas ievades laukiem */
+.formInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    padding-left: 5px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 16px;
+}
+
+/* atbild par formas ievades laukiem, ja to nospiež */
+.formInput:focus {
+    border: 2px darkgrey;
+}
+
+/* atbild par formas pogu */
+.formButton {
+    width: 100%;
+    margin-top: 24px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 16px;
+}
+
+/* atbild par formas pogu, kd kursoru pieliek virs tās */
+.formButton:hover {
+    border-color: black;
+    font-weight: bold;
+}
+
+/* atbild par formas pogu, kad to nospiež */
+.formButton:active {
+    border-width: 2px;
+    background-color: grey;
+    font-weight: bold;
+}

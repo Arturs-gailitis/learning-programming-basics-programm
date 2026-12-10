@@ -1,5 +1,6 @@
 from language.code_reader import readFile, getPrintedResult, createVariableInfo, getError, getErrorLine
 from language.codeWritter import writeCode, deleteCode
+from Database.userInformation import verifyUser
 
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -11,6 +12,10 @@ from threading import Event
 # nodefinē kā ir jāizskatās no frontend izsauktās resursi
 class RequestedCode(BaseModel):
     text: str
+
+class VerifyUser(BaseModel):
+    usernameOrEmail: str
+    password: str
 
 
 def main() -> FastAPI:
@@ -78,6 +83,31 @@ def main() -> FastAPI:
         """
 
         stopSignal.set()
+
+    @mainAPI.post("/verifyUser")
+    def verify(request: VerifyUser) -> dict[str, bool | str]:
+
+        """
+            nostrādās, ja no frontend atsūtīs lietotāja verifikācijas pieprasījumu
+        """
+
+        userInformation = request.usernameOrEmail
+        password = request.password
+
+        resultSet = verifyUser(userInformation, password)
+
+        errorMessage = ""
+
+        if resultSet[0] == 0 and resultSet[1] == False:
+            errorMessage = "Nav pareizs lietotājvārds vai epasts. Pamēģini vēlreiz."
+        elif resultSet[0] == 1 and resultSet[1] == False:
+            errorMessage = "Nav pareiza parole. Pamēģini vēlreiz."
+
+        return {
+            "result": resultSet[1],
+            "errorMessage": errorMessage
+        }
+
 
     return mainAPI
 

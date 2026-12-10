@@ -8,10 +8,11 @@ import ForCycle from './tutorialSections/ForCycle.jsx'
 import WhileCycle from './tutorialSections/WhileCycle.jsx'
 import Function from './tutorialSections/Function.jsx'
 import Array from './tutorialSections/Array.jsx'
+import Login from './Login.jsx'
 
 import '../style/Tutorial.css'
 
-function Tutorial({ setTutorialState }) {
+function Tutorial({ setTutorialState, userValid , setUserValid }) {
 
     const [tutorialSection, setTutorialSection] = useState(0)
     const [tutorialName, setTutorialName] = useState('')
@@ -142,15 +143,19 @@ function Tutorial({ setTutorialState }) {
 
             </div>
 
-            {tutorialSection == 0 ? (
-                <div className='tutorialContent'>
-                    <h2>Saturs</h2>
-                    <div className='tutorialContentButtons'>
-                        {createTutorialContentButtons()}
-                    </div>
-                </div>
+            {userValid == false ? (
+                <Login setUserValid={setUserValid}/>
             ) : (
-                showTutorialSection(tutorialSection)
+                tutorialSection == 0 ? (
+                    <div className='tutorialContent'>
+                        <h2>Saturs</h2>
+                        <div className='tutorialContentButtons'>
+                            {createTutorialContentButtons()}
+                        </div>
+                    </div>
+                ) : (
+                    showTutorialSection(tutorialSection)
+                )
             )}
         </main>
     )

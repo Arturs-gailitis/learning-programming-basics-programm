@@ -16,11 +16,12 @@ function MainApp() {
   const [errorText, setErrorText] = useState('')
 
   const [tutorialState, setTutorialState] = useState(false)
+  const [userValid, setUserValid] = useState(false)
 
   return (
     <main>
       {tutorialState == true ? (
-        <Tutorial setTutorialState={setTutorialState}/>
+        <Tutorial setTutorialState={setTutorialState} userValid={userValid} setUserValid={setUserValid}/>
       ) : (
       <>
         <Tools text={text} setText={setText} setCodeResult={setCodeResult} setCodeData={setCodeData} setTutorialState={setTutorialState} setErrorText={setErrorText}/>

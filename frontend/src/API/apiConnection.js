@@ -20,3 +20,17 @@ export async function stopCode() {
         method: 'POST'
     })
 }
+
+// aizsūta pieprasījumu lai pārbaudītu lietotāju
+export async function verifyUser(usernameOrEmail, password) {
+    
+    const result = fetch(ApiAdress + '/verifyUser', {
+        method: 'POST',
+        headers: {
+            'Content-type': 'application/json'
+        },
+        body: JSON.stringify({usernameOrEmail, password})
+    }).then(response => response.json())
+
+    return result
+}
