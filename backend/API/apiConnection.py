@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Any
+from time import perf_counter
 
 # nodefinē kā ir jāizskatās no frontend izsauktās resursi
 class RequestedCode(BaseModel):
@@ -30,8 +31,11 @@ def main() -> FastAPI:
             strādā kad no frontend tiek izsaukts parastā režīmā koda teksts
         """
 
-        # iegūst saņemto codu un ieraksta pagaidu txt failā
         code = request.text
+
+        # tiek iegūts sākuma laiks priekš kopējā laika iegūšanas
+        startTime = perf_counter()
+
         writeCode(code)
 
         readFile()
@@ -49,10 +53,15 @@ def main() -> FastAPI:
 
         deleteCode()
 
+        endTime = perf_counter()
+
+        finishTime = round(endTime - startTime, 4) 
+
         return {
             "result": result,
             "data": variableInfo,
-            "error": errorMessage
+            "error": errorMessage,
+            "time": finishTime
         }
 
     return mainAPI

@@ -17,8 +17,13 @@ function Tools({ text, setText, setCodeResult, setCodeData, setTutorialState, se
     // nospiežot Start pogu aizsūta kodu un saņem tā rezultātu
     async function runCode() {
         let APIResult = await postCode(text)
+
+        const time = 'Kopējais koda izpildes laiks ir ' + APIResult.time + ' sekundēs'
+
+        const result = APIResult.result
+        result.push(time)
         
-        setCodeResult(APIResult.result)
+        setCodeResult(result)
         setCodeData(APIResult.data)
         setErrorText(APIResult.error)
     }
