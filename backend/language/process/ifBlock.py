@@ -40,19 +40,18 @@ def checkConditions(lineObjects: list, var: dict, mathOp: list, conditionOp: lis
 
         line = line + " " + l
 
-    # ja matemātika un salīdzināšana ir iekļauta, tad sākumā izpilda matemātiku un samaina līniju un 
-    # tad notiek salīdzināšana
+    # skatās vai nav nosacījumā matemātika un salīdzināšana
     if hasMath == True and hasComparison == True:
         changedLine = math(line, var, returnLine=True)
         result = compare(changedLine, var, conditionOp, loops=True)
         return result
     
-    # ja ir tikai bijusi salīdzināšanas operātori tad tikai izpilda salīdzināšanu
+    # skatās vai nav nosacījumā tikai salīdzināšana
     elif hasMath == False and hasComparison == True:
         result = compare(line, var, conditionOp, loops=True)
         return result 
     
-    # nostrādās ja nosacījumā ir tikai viena vērtība
+    # skatās vai ir tikai ielikta viena bool vērtība
     elif len(lineObjects) == 1:
 
         result = getBoolValue(lineObjects[0], var)
@@ -95,7 +94,6 @@ def ifElseBlock(line: str, var: dict, mathOp: list, conditionOp: list) -> bool:
 
             conditionResult = checkConditions(condition, var, mathOp, conditionOp)
         
-        # izveido ierakstu par vienu ja-citadi_ja-citadi bloku
         # parentActive - skatās vai pašu ja-citadi_ja-citadi zaru vajag lasīt un izpildīt 
         # branchExecuted - nosaka vai konkrētais nosacījums atbilst
         # currentActive - nosaka ka konkrēto bloku var izpildīt
@@ -156,13 +154,11 @@ def ifElseBlock(line: str, var: dict, mathOp: list, conditionOp: list) -> bool:
         varList = ifBlocks[-1]["variablesBefore"]
         removedVariables = []
 
-        # atrod visus lokāli izveidotos mainīgos
         for v in var:
 
             if v not in varList:
                 removedVariables.append(v)
 
-        # izdzēs lokāli izveidotos mainīgos no mainīgo saraksta
         for r in removedVariables:
 
             var.pop(r)
@@ -197,7 +193,6 @@ def closeNotFinishedIfBlocks(openedIfBlockCount: int, var: dict) -> None:
 
         varList = ifBlocks[-1]["variablesBefore"]
 
-        # izdzēš lokāli saglabātas vērtības
         removeLocalVariables(var, varList)
         
         # izdzēš jaunāko zara informāciju
@@ -219,13 +214,11 @@ def removeLocalVariables(var: dict, savedVar: list) -> None:
 
     removedVariables = []
 
-    # atrod visus lokāli izveidotos mainīgos
     for v in var:
             
         if v not in savedVar:
             removedVariables.append(v)
             
-    # izdzēs lokāli izveidotos mainīgos no mainīgo saraksta
     for r in removedVariables:
             
         var.pop(r)

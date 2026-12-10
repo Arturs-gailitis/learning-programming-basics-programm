@@ -16,7 +16,6 @@ function Tutorial({ setTutorialState }) {
     const [tutorialSection, setTutorialSection] = useState(0)
     const [tutorialName, setTutorialName] = useState('')
 
-    // pamācību nodaļas nosaukumi
     const titles = [
         'Mainīgie un printēšana',
         'Matemātiskās operācijas',

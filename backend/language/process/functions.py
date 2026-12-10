@@ -42,10 +42,9 @@ def printing(line: str, var: dict, printedResult: list) -> None:
         izveido printēšanas tekstu, kuru pados lietotājam pēc visa pseudokoda nolasīšanas 
     """
 
-    # pārbauda vai rinda pinībā atbilst printet(printēšanas_teksts)
+    # pārbauda vai rinda pinībā atbilst printēšanas funkcijai un iegūst iekavās tekstu
     match = fullmatch(r"printet\s*\((.*)\)", line.strip())
 
-    # ja nē tad beidz darboties un iet nākošo rindu
     if match is None:
         return
 
@@ -53,14 +52,12 @@ def printing(line: str, var: dict, printedResult: list) -> None:
     text = match.group(1).strip()
     result = ""
 
-    # sagriež tekstu daļās skatoties + zīmes lokāciju
     textPieces = splitParts(text, "+")
 
     for piece in textPieces:
 
         piece = piece.strip()
 
-        # pārbauda un iegūst konkrēto vērtību no iepriekš izveidotajiem mainīgajiem, sarakstiem vai arī iegūst jaunas vērtības ar to pareizu datu tipu
         if isVariable(piece, var):
             value = getVariable(piece, var)
             value = changingBool(value)
@@ -76,7 +73,6 @@ def printing(line: str, var: dict, printedResult: list) -> None:
         elif isFloat(piece):
             value = float(piece)
 
-        # visu saliek kopā lai tiktu iegūts printēšanai vajadzīgais teksts
         result = result + str(value)
 
     printedResult.append(result)
@@ -146,7 +142,7 @@ def addElementInList(line: str, var: dict) -> None:
         ieliek jaunu elementu masīva beigās 
     """
 
-    # pārbauda vai rinda pinībā atbilst ielikt() funkcijai
+    # pārbauda vai rinda pinībā atbilst ielikt funkcijai
     match = fullmatch(r"ielikt\s*\((.*)\)", line.strip())
 
     if match == None:
@@ -155,7 +151,6 @@ def addElementInList(line: str, var: dict) -> None:
     text = match.group(1).strip()
     variables = splitParts(text, ",")
 
-    # uzreiz nodefinē kā list mainīgo, lai ar pitona list funkcijām būtu okey
     targetedList: list = getVariable(variables[0], var)
     value = None
 
@@ -185,7 +180,7 @@ def removeElementInList(line: str, var: dict) -> None:
         izmet pēdējo elementu no masīva  
     """
 
-    # pārbauda vai rinda pinībā atbilst izmest() funkcijai
+    # pārbauda vai rinda pinībā atbilst izmest funkcijai
     match = fullmatch(r"izmest\s*\((.*)\)", line.strip())
 
     if match == None:

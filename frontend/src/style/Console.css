@@ -48,6 +48,7 @@
   outline: 0;
 }
 
+/* atbild par konsoles teksta laukumu tikai priekš kļūdu ziņojuma */
 .Error {
     color:red;
 }

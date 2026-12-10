@@ -11,12 +11,11 @@ def variables(line: str, var: dict):
 
     characters = line.split()
 
-    # pārbauda vai pirmais vārds atbilst mainīgajam
+    # strādā ja vajag veidot jaunu mainīgo
     if characters[0] == 'mainigais':
         name = characters[1]
         value = characters[3]
 
-        # skatās kurš datu tips mainīgajam ir un ieliek to mainīgo sarakstā
         if isInt(value):
             var[name] = int(value)
         elif isFloat(value):
@@ -42,15 +41,14 @@ def variables(line: str, var: dict):
             else:
                 var[name] = False
 
-        # pārbauda vai jaunā mainīgā vērtība tiek ņemta no masīva
         elif isListElement(value, var):
             var[name] = getListElement(value, var)
 
-        # pārbauda vai jaunā mainīgā vērtība nav cits mainīgais
         elif isVariable(value, var):
             variableValue = getVariable(value, var)
             var[name] = variableValue
-    
+
+    # strādās ievietojot vērtību izveidotajiem mainīgajiem
     else:
 
         name = characters[0]
@@ -74,13 +72,11 @@ def variables(line: str, var: dict):
             var[name] = getListElement(newValue, var)
             return
         
-        # skatās vai jaunais mainīgais ir jau eksistējošā mainīgā nosaukums
         if isVariable(newValue, var):
             variableValue = getVariable(newValue, var)
             var[name] = variableValue
             return
         
-        # skatās kurš datu tips ir vecajam mainīgajam un tad pārveido jauno vērtību lai būtu tāds pats datu tips
         if isinstance(oldValue, bool):
 
             if newValue == "patiess":
@@ -230,12 +226,11 @@ def createList(line: str, var: dict) -> list:
     if listSection == "[]":
         return []
 
-    # dabū katru vērtību izlaižot cietās iekavas - []
+    # dabū katru vērtību izlaižot iekavas
     listElements = listSection[1:-1].split(",")
 
     results = []
 
-    # iterē cauri katra masīva elementiem lai tos ieliktu jaunajā masīvā
     for elem in listElements:
 
         elem = elem.strip()
@@ -288,7 +283,6 @@ def getListElement(variable: str, var: dict) -> Any:
     for i in range(findStartIndex, findEndIndex):
         indexInText = indexInText + variable[i]
 
-    # iegūst indeksa vērtību kā ciparu vai arī ņemot jau eksistējošu mainīgo
     try:
         index = int(indexInText)
     except ValueError:
@@ -343,5 +337,4 @@ def setListElement(variable: str, value: str, var: dict) -> None:
         existingList[index] = int(value)
 
     elif isFloat(value):
-        existingList[index] = float(value)
-    
+        existingList[index] = float(value)   

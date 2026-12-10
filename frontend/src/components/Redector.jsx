@@ -1,11 +1,9 @@
 import { useRef } from 'react'
 import '../style/Redector.css'
 
-// izveido teksta redektora komponenti
 function Redector({ text, setText }) {
   const lineNumbersRef = useRef(null)
 
-  // iegūst kopējo līnijas skaitu tekstā
   const lineCount = text.split('\n').length
 
   // padara lai vienlaikus teksta laukums un līniju nummerācija ietu uz augšu vai arī uz leju  
@@ -37,7 +35,6 @@ function Redector({ text, setText }) {
       const startText = text.slice(0, redector.selectionStart)
       const endText = text.slice(redector.selectionEnd)
 
-      // savieno kopā tos kur vidū būs indentācija
       const newText = startText.concat("  ", endText)
 
       setText(newText)

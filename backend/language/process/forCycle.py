@@ -17,8 +17,6 @@ def findCycleEnd(CodeLines: list[str], startIndex: int) -> int:
         if line == "":
             continue
 
-        # ja līnijā parādās iebūvētā printēšanas funkcija tad šo līniju pāriet garām
-        # tas tiek darīts lai nebūtu problēmas ar split metodi un printēšanas funkciju
         if line.startswith("printet("):
             continue
 
@@ -32,7 +30,7 @@ def findCycleEnd(CodeLines: list[str], startIndex: int) -> int:
         forCycleBlock = firstWord == "cikls" and "lidz" in lineObjects
         whileCycleBlock = firstWord == "kamer" and "tad" in lineObjects
 
-        # nosaka kurā indeksā cikls beidzās
+        # iegūst cikla beigu indeksu
         if firstWord == "ja" or forCycleBlock == True or whileCycleBlock == True:
             BlockCount = BlockCount + 1
             continue
@@ -57,7 +55,6 @@ def findForCycleRepeatTime(line: str, var: dict) -> tuple [int, int]:
     startValue = lineObjects[lineObjects.index("lidz") - 1]
     endValue = lineObjects[lineObjects.index("lidz") + 1].rstrip(":")
 
-    # iegūst iterāciju sākuma un beigu vērtības cipara formātā
     if startValue in var:
         start = var[startValue]
     else:

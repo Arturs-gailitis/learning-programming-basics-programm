@@ -16,7 +16,6 @@ def compare(line: str, var: dict, operators: list[str], loops = False) -> None |
 
     line = line.replace("(", " ( ").replace(")", " ) ")
 
-    # līdzīga metode kā parastā .split() tikai šeit nesagriež vērtības ja tās ir pēdiņās
     lineObjects = split(line, posix=False)
     
     # iziet cauri visiem salīdzināšanas operātoriem
@@ -65,7 +64,6 @@ def compare(line: str, var: dict, operators: list[str], loops = False) -> None |
         firstValue = getBoolValue(firstVariable, var)
         secondValue = getBoolValue(secondVariable, var)
 
-        # skatās kura salīdzināšanas operātors ir jāizmanto
         match operation:
             case "un":
                 result = logicalAnd(firstValue, secondValue)
@@ -125,7 +123,6 @@ def compare(line: str, var: dict, operators: list[str], loops = False) -> None |
 
         name = lineObjects[0]
 
-        # skatās vai ievieto vecajam mainīgajam jaunu vērtību vai arī ieliek jaunajam mainīgajam
         if name != "mainigais":
 
             var[name] = result
@@ -213,21 +210,17 @@ def getBoolValue(value: Any, var: dict) -> bool | int | float:
     if isinstance(value, bool) or isinstance(value, int) or isinstance(value, float):
         return value
 
-    # iegūst vērtību no iepriekš izveidotajiem mainīgajiem
     if value in var:
         return var[value]
 
-    # iegūst saglabātā masīva elementu
     if isListElement(value, var):
         return getListElement(value, var)
 
-    # pārveido kodā uzrakstīto true vai false
     if value == "patiess":
         return True
     elif value == "nepatiess":
         return False
     
-    # pārbauda vai dotais mainīgais nav ievietots kā cipars
     if value.startswith('"') and value.endswith('"'):
         return value.strip('"')
     

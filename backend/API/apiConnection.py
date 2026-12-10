@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Any
 
-# klase kas nosaka kādu atbildi ir jāsaņem no frontend
+# nodefinē kā ir jāizskatās no frontend izsauktās resursi
 class RequestedCode(BaseModel):
     text: str
 
@@ -23,12 +23,11 @@ def main() -> FastAPI:
     # lai sazinātos ar frontend ir nepieciešama atļauja
     mainAPI.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
-    # saņem no frontend parastā redaktora kodu un aizsūta atpakaļ pseudokoda printējamo rezultātu
     @mainAPI.post("/code")
     def gettingSimpleCode(request: RequestedCode) -> dict[str, Any]:
 
         """
-            izpilda, kad frontend veic post HTTP vaicājumu no /code adresses
+            strādā kad no frontend tiek izsaukts parastā režīmā koda teksts
         """
 
         # iegūst saņemto codu un ieraksta pagaidu txt failā
@@ -42,7 +41,7 @@ def main() -> FastAPI:
 
         if error["errorStatuss"] == True:
 
-            errorMessage = str(error["errorIndex"] + 1) + ". ir uzrakstīs nepareizi. Sāc skatīties šeit: " + getErrorLine(error["errorIndex"]).strip()
+            errorMessage = str(error["errorIndex"] + 1) + ". rinda ir uzrakstīta nepareizi. Sāc skatīties šeit: " + getErrorLine(error["errorIndex"]).strip()
 
         result = getPrintedResult()
 

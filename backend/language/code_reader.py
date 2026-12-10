@@ -43,26 +43,24 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
         index = cycleStart
         endIndex = cycleEnd
 
-    # iterē cauri dotajām koda rindām
     while index < endIndex:
 
         error["errorIndex"] = index
 
         line = codeLines[index]
 
-        # noskaidro vai rinda ir tukša vai nē
         if line.strip() == "":
             index = index + 1
             continue
         else:
             line = line.strip()
 
-        # aiztāj koda rindā vietā kur izmanto iebūvēto masīva izmēra funkciju ar izvēlētā masīva izmēru
+        # tiek izpildīts iebūvētais izmers()
         line = getListSize(line, variable)
 
-        # skatās vai ir izmantota iebūvētā printēšanas funkcija
+        # tiek izpildīts iebūvētais printet()
         if line.startswith("printet("):
-            # tiek izveidots printēšanas teksts skatoties vai konkrētais kod bloks ir izmantojams
+
             if checkBlockStatuss():
                 printing(line, variable, printedResult)
 
@@ -72,7 +70,6 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
         # skatās vai sākas ja, citādi ja, citādi vai beigas
         ifBlockLine = ifElseBlock(line, variable, MATH_OPERATORS, COMPARISON_OPERATORS)
             
-        # skatās ja tas ir ja, citādi ja, citādi vai beigas
         if ifBlockLine == True:
             index = index + 1
             continue
@@ -84,42 +81,38 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
             index = index + 1
             continue
 
-        # skatās vai ir izmantota iebūvētā elementu ielikšana masīvā funkcija
+        # tiek izpildīts iebūvētais ielikt()
         if line.startswith("ielikt"):
             addElementInList(line, variable)
             index = index + 1
             continue
 
-        # skatās vai ir izmantota iebūvētā pēdējo elementu noņemšana no masīva funkcija
+        # tiek izpildīts iebūvētais izmest()
         if line.startswith("izmest"):
             removeElementInList(line, variable)
             index = index + 1
             continue
 
-        # sagriež rindu pa gabaliem
         lineObjects = split(line, posix=False)
 
-        # sagriež beidzamo skaitli un kolu
+        # atrod cikla : simbolu
         regexFind = findall(r'\d+|:', lineObjects[-1])
 
-        # skatās vai nesākās cikls 
+        # tiek pārbaudīts vai tas ir for cikls
         if lineObjects[0] == "cikls" and ":" in regexFind:
 
             savedVariables = list(variable.keys())
 
-            # iegūst vajadzīgo informāciju priekš cikla
             cycleEndIndex = findCycleEnd(codeLines, index)
             startValue, forCycleTime = findForCycleRepeatTime(line, variable)
 
-            # iterē vairākas reizes cauri konkrētajam teksta diapazonam
             for cycleTime in range(forCycleTime):
 
                 iterationValue = startValue + cycleTime
 
-                # iegūst iterēšanas mainīgo
                 getIteration(lineObjects, variable, iterationValue)
 
-                # ja neizdod nakamais un beidz, tad no jauna konkrētajā diapazonā iterē latviskotu kodu
+                # iterē no jauna konkrēto ciklu
                 keyword = readCode(codeLines, cycleTime=forCycleTime, cycleStart=index + 1, cycleEnd=cycleEndIndex)
 
                 if keyword == "nakamais":
@@ -135,33 +128,28 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
 
                     return keyword
 
-            # izdzēš iterācijas mainīgo kad beidzās cikls
             iteration = getIteration(lineObjects, variable, value=True)
             variable.pop(iteration)
 
-            # izdzēš ciklā izveidotos mainīgos
             removeLocalVariables(variable, savedVariables)
 
-            # turpina lasīt tajā vietā, kur beidzās cikls
             index = cycleEndIndex + 1
             continue
 
-        # skatās vai nesākās kamer cikls
+        # tiek pārbaudīts vai tas ir while cikls
         if lineObjects[0] == "kamer" and lineObjects[-1] == "tad":
 
             whileSavedVariables = list(variable.keys())
 
-            # iegūst vajadzīgo informāciju par cikla izmēriem
             startLoopIndex = index
             endLoopIndex = findCycleEnd(codeLines, startLoopIndex)
 
             while True:
 
-                # skatās vai kamer nosacījums ir patiess, ja nav tad beidz kamer ciklu
                 if checkWhileCondition(codeLines, startLoopIndex, variable, MATH_OPERATORS, COMPARISON_OPERATORS) == False:
                     break
 
-                # iterē cauri kamer cikla bloku
+                # iterē no jauna konkrēto kamēr ciklu
                 keyword = readCode(codeLines, cycleStart=startLoopIndex + 1, cycleEnd=endLoopIndex, special=True)
                 
                 if keyword == "nakamais":
@@ -181,29 +169,28 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
 
         functionName = ""
 
+        # skatās vai nav izsaukta pašī izveidota funkcija
         if "(" in line:
         
             for obj in lineObjects:
 
-                # izņem no funkciju nosaukuma iekavu
+                # izņem no funkciju nosaukuma parametru dsaļu
                 object = obj.split("(")[0]
 
-                # pārbauda vai iepriekš tika izveidota funkcija ar tādu nosaukumu
                 if any(object == name["functionName"] for name in functions):
                     functionName = object
                     break
 
-        # ja atrada funkcijas nosaukumu
         if functionName != "":
 
             functionSavedVariables = list(variable.keys())
 
-            # iegūst nepieciešamo info par funkciju, piemēram sākuma un beigu indeksu un 
-            # vai šī funkcija atgriezīs vērtību
+            # iegūst nepieciešamo info par funkciju
             start, end, functionReturn = startingFunction(functionName, functions, line, MATH_OPERATORS, variable)
 
             keyword, result = None, None
 
+            # izpilda konkrēto funkcijas koda daļu
             if functionReturn == True:
                 keyword, result = readCode(codeLines, cycleStart=start, cycleEnd=end, special=True)
             else:
@@ -211,12 +198,10 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
 
             removeLocalVariables(variable, functionSavedVariables)
 
-            # pārbauda vai bija atgriezt atslēgvārds un rezultāts
             if keyword == "atgriezt" and result != None:
 
                 if "=" in lineObjects:
 
-                    # ieliek jaunajam vai vecajam mainīgajam vērtību kuru funkcija atgrieza 
                     if lineObjects[0] == "mainigais":
                         variable[lineObjects[1]] = result
                     else:
@@ -225,7 +210,7 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
             index = index + 1
             continue
 
-        # ja blokā ir atrodami nakamais, beidz un atgriezt atslēgvārdi, tad aizver ciet visus atvērtos ja zarus 
+        # darbojās ar nakamais, beidz un atgriezt atslēgvārdiem koda blokos
         if cycleTime > 0 or special == True:
             if lineObjects[0] == "nakamais":
                 closeNotFinishedIfBlocks(openedIfBlocks, variable)
@@ -236,13 +221,11 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
             elif lineObjects[0] == "atgriezt":
                 closeNotFinishedIfBlocks(openedIfBlocks, variable)
 
-                # atgriež tikai atslēgvārdu, ja funkcija neko neatgriež atpakaļ
                 if len(lineObjects) == 1:
                     return "atgriezt", None
 
                 returnValue = lineObjects[1]
 
-                # atgriež atslēgvārdu un pareizu vērtību, ja funkcija atgriež atpakaļ vērtību
                 if returnValue in variable:
                     return "atgriezt", variable[returnValue]
                 elif returnValue == "patiess":
@@ -259,7 +242,7 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
     
         hasMathSimbols, hasComparisonSimbols = checkOperations(lineObjects, MATH_OPERATORS, COMPARISON_OPERATORS)
             
-        # ja abi ir iekļauti, tad sākumā izpilda matemātiku un samaina līniju un tad notiek salīdzināšana
+        # darbojās ja rindā vienlaicīgi ir matemātiskās un loģiskās darbības 
         if hasMathSimbols == True and hasComparisonSimbols == True:
     
             changedLine = math(line, variable, returnLine=True)
@@ -267,29 +250,30 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
             index = index + 1
             continue
             
-        # ja ir tikai bijusi matemātikas operātori tad tikai izpilda matemātiku
+        # darbojās ja rindā ir tikai matemātiskās darbības
         elif hasMathSimbols == True and hasComparisonSimbols == False:
     
             math(line, variable)
             index = index + 1
             continue
             
-        # ja ir tikai bijusi salīdzināšanas operātori tad tikai izpilda salīdzināšanu
+        # darbojās ja rindā ir tikai loģiskās darbības
         elif hasMathSimbols == False and hasComparisonSimbols == True:
                 
             compare(line, variable, COMPARISON_OPERATORS)
             index = index + 1
             continue
     
-        # iegūst pirmo atslēgvārdu, ko analizēt
         first_word = lineObjects[0]
-            
+
+        # darbojās ja vajag izveidot jaunu mainīgo, nomainīt vērtības mainīgajiem
         if first_word == "mainigais" or first_word in variable or isListElement(first_word, variable):
             variables(line, variable)
             index = index + 1
             continue
+        
+        # darbojās ja tiek nodefinēta izveidotā funkcija 
         elif first_word == "funkcija" or (first_word == "atgriezta" and lineObjects[1] == "funkcija"):
-            # izveido jaunas funkcijas ierakstu
             functionEnd = createFunction(functions, line, codeLines, index)
             index = functionEnd + 1
             continue
@@ -309,7 +293,7 @@ def readFile(testfile = False) -> None:
     else:
         filepath = getCodeFilePath("realCode.txt")
 
-    # izdzēš mainīgo, funkciju un printējamā rezultāta informāciju, lai nebūtu problēmas atkārtori lasot code.txt
+    # restartē globālos mainīgos
     variable.clear()
     functions.clear()
     printedResult.clear()

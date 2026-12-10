@@ -8,9 +8,7 @@ def checkWhileCondition(codeLine: list, startIndex: int, var: dict, mathOp: list
     """
         iegūst kamer bloka nosacījuma atbildi 
     """
-
-    # iegūst nosacījuma rindu 
-    # ja tajā ir iebūvētā masīva garuma funkcija tad sākumā iegūst to  
+ 
     whileConditionLine = getListSize(str(codeLine[startIndex]).strip(), var)
 
     lineObjects = split(whileConditionLine, posix=False)

@@ -10,13 +10,11 @@ import '../style/App.css'
 
 function MainApp() {
 
-  // priekš datu pārvietošanas
   const [text, setText] = useState('')
   const [codeResult, setCodeResult] = useState([])
   const [codeData, setCodeData] = useState({})
   const [errorText, setErrorText] = useState('')
 
-  // priekš statusa maiņas programmā
   const [tutorialState, setTutorialState] = useState(false)
 
   return (

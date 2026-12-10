@@ -14,11 +14,10 @@ def createFunction(func: list, line: str, codeLines: list[str], index: int) -> i
 
     lineObjects = split(line, posix=False)
 
-    # skatās vai funkcija beigās atgriezīs vērtību
     if lineObjects[0] == "atgriezta":
         returnFunction = True
 
-    # ar regex palīdzību iegūst funkcijas nosaukumu un izmantojamos argumentus
+    # iegūst funkcijas nosaukumu un izmantojamos argumentus
     functionName = str(search(r"(\S+)\(", line).group(1))
     argumentsText = search(r"\((.*)\)", line).group(1).strip()
 
@@ -39,15 +38,8 @@ def createFunction(func: list, line: str, codeLines: list[str], index: int) -> i
     for argIndex, value in changedArguments.items():
         arguments[argIndex] = value
 
-    # iegūst funkcijas sākuma un beigu indeksu
     start, end = findFunctionStartEndIndex(codeLines, index)
 
-    # iekiek funkcijas datus šādā secībā: 
-    # functionName - funkcijas nosaukums
-    # startIndex - vieta kur jāsāk skatīties, ja izsauc konkrēto funkciju
-    # endIndex - vieta kur jābeidz skatīties, ja izsauc konkrēto funkciju
-    # parameters - funkcijas parametri, kur ir jāievieto, kad izsauc konkrēto funkciju
-    # return - vai funkcija atgriezīs vērtību vai nē
     func.append({
         "functionName": functionName,
         "startIndex": start,
@@ -71,7 +63,6 @@ def startingFunction(functionName: str, functions: list, line: str, mathOp: list
     
     for func in functions:
 
-        # iegūst konkrētās funkcijas datus
         if func["functionName"] == functionName:
             functionStart = func["startIndex"]
             functionEnd = func["endIndex"]
@@ -98,7 +89,6 @@ def startingFunction(functionName: str, functions: list, line: str, mathOp: list
             changedArguments[argIndex] = value
             continue
 
-        # nomaini parametrus, lai tie būtu mainīgo vērtības vai arī vērtība ar pareizu datu tipu
         if arg in var:
             changedArguments[argIndex] = var[arg]
             continue
@@ -151,8 +141,6 @@ def findFunctionStartEndIndex(codeLines: list[str], index: int) -> tuple [int, i
         if line == "":
             continue
 
-        # ja līnijā parādās iebūvētā printēšanas funkcija tad šo līniju pāriet garām
-        # tas tiek darīts lai nebūtu problēmas ar split metodi un printēšanas funkciju
         if line.startswith("printet("):
             continue
 
