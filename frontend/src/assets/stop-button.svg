@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title desc">
+  <title id="title">Apturēt kodu</title>
+  <desc id="desc">Melns kvadrāts pseidokoda izpildes apturēšanai.</desc>
+  <path d="M5 5h14v14H5Z" fill="#000"/>
+</svg>

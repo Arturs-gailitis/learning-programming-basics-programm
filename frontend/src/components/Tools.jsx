@@ -1,12 +1,13 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 import startButtonLogo from '../assets/start-button.svg'
 import cleanButtonLogo from '../assets/clean-button.svg'
 import openFileButtonLogo from '../assets/open-file-button.svg'
 import saveFileButtonLogo from '../assets/save-file-button.svg'
 import tutorialButtonLogo from '../assets/tutorial-button.svg'
+import stopButtonLogo from '../assets/stop-button.svg'
 
-import { postCode } from '../API/apiConnection'
+import { postCode, stopCode } from '../API/apiConnection'
 
 import '../style/Tools.css'
 
@@ -14,9 +15,16 @@ function Tools({ text, setText, setCodeResult, setCodeData, setTutorialState, se
 
     const fileInput = useRef(null)
 
+    const [runSignal, setRunSignal] = useState(false)
+
     // nospiežot Start pogu aizsūta kodu un saņem tā rezultātu
     async function runCode() {
+
+        setRunSignal(true)
+
         let APIResult = await postCode(text)
+
+        setRunSignal(false)
 
         const time = 'Kopējais koda izpildes laiks ir ' + APIResult.time + ' sekundēs'
 
@@ -28,7 +36,7 @@ function Tools({ text, setText, setCodeResult, setCodeData, setTutorialState, se
         setErrorText(APIResult.error)
     }
 
-    // nospiežot tiek izdzēsts koda teksts, resultāts un kļūdu ziņojums
+    // nospiežot tiek apturēta python valodas darbība, izdzēsts koda teksts, resultāts un kļūdu ziņojums
     function clearText() {
         setText('')
         setCodeResult([''])
@@ -70,12 +78,30 @@ function Tools({ text, setText, setCodeResult, setCodeData, setTutorialState, se
         URL.revokeObjectURL(localUrl)
     }
 
+    // atceļ koda darbību
+    async function stopRun() {
+
+        await stopCode()
+
+        setErrorText('')
+        setCodeData({})
+        setCodeResult([''])
+
+        setRunSignal(false)
+    }
+
     return (
         <main className='Tools'>
             <div className='ToolList'>
-                <button id='startButton' className='ToolButtons' onClick={runCode} title='Izpildīt kodu'>
-                    <img src={startButtonLogo}></img>
-                </button>
+                {runSignal == false ? (
+                    <button id='startButton' className='ToolButtons' onClick={runCode} title='Izpildīt kodu'>
+                        <img src={startButtonLogo}></img>
+                    </button>
+                ) : (
+                    <button id='stopButton' className='ToolButtons' onClick={stopRun} title='Pārtraukt kodu'>
+                        <img src={stopButtonLogo}></img>
+                    </button>
+                )}
                 <button id='cleanButton' className='ToolButtons' onClick={clearText} title='Sākt no jauna'>
                     <img src={cleanButtonLogo}></img>
                 </button>

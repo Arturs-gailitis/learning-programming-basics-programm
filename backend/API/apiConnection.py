@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Any
 from time import perf_counter
+from threading import Event
 
 # nodefinē kā ir jāizskatās no frontend izsauktās resursi
 class RequestedCode(BaseModel):
@@ -24,6 +25,9 @@ def main() -> FastAPI:
     # lai sazinātos ar frontend ir nepieciešama atļauja
     mainAPI.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
+    # izveido koda atcelšanas signālu
+    stopSignal = Event()
+
     @mainAPI.post("/code")
     def gettingSimpleCode(request: RequestedCode) -> dict[str, Any]:
 
@@ -31,14 +35,17 @@ def main() -> FastAPI:
             strādā kad no frontend tiek izsaukts parastā režīmā koda teksts
         """
 
-        code = request.text
-
         # tiek iegūts sākuma laiks priekš kopējā laika iegūšanas
         startTime = perf_counter()
 
+        # restartē koda signālu
+        stopSignal.clear()
+
+        code = request.text
+
         writeCode(code)
 
-        readFile()
+        readFile(stopSignal)
 
         error = getError()
         errorMessage = ""
@@ -63,6 +70,14 @@ def main() -> FastAPI:
             "error": errorMessage,
             "time": finishTime
         }
+
+    @mainAPI.post("/endRun")
+    def stopCode() -> None:
+        """
+            automātiski ieslēgs koda atcelšanas signālu
+        """
+
+        stopSignal.set()
 
     return mainAPI
 

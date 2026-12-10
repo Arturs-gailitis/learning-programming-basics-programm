@@ -13,3 +13,10 @@ export function postCode(text){
 
     return result
 }
+
+// aizsūta signālu, ka vajag apturēt kodas darbību
+export async function stopCode() {
+    return fetch(ApiAdress + '/endRun', {
+        method: 'POST'
+    })
+}

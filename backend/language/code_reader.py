@@ -2,6 +2,7 @@ from shlex import split
 from re import findall
 from typing import Any
 from pathlib import Path
+from threading import Event
 
 from process.variables import variables, isListElement
 from process.math import math
@@ -23,7 +24,7 @@ error = {
     "errorIndex": 0
 }
 
-def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, special = False) -> None | str | tuple [str, Any]:
+def readCode(codeLines: list[str], stopSignal: Event, cycleTime = 0, cycleStart = 0, cycleEnd = 0, special = False) -> None | str | tuple [str, Any]:
 
     """
     apstrādā latviskotā pseudokoda rindas
@@ -44,6 +45,11 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
         endIndex = cycleEnd
 
     while index < endIndex:
+
+        # pārtrauks darbību, ja iepriekš tika ieslēgts koda stop signāls
+        if stopSignal.is_set():
+            clearData()
+            break
 
         error["errorIndex"] = index
 
@@ -113,7 +119,10 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
                 getIteration(lineObjects, variable, iterationValue)
 
                 # iterē no jauna konkrēto ciklu
-                keyword = readCode(codeLines, cycleTime=forCycleTime, cycleStart=index + 1, cycleEnd=cycleEndIndex)
+                keyword = readCode(codeLines, stopSignal, cycleTime=forCycleTime, cycleStart=index + 1, cycleEnd=cycleEndIndex)
+
+                if stopSignal.is_set():
+                    break
 
                 if keyword == "nakamais":
                     continue
@@ -150,7 +159,10 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
                     break
 
                 # iterē no jauna konkrēto kamēr ciklu
-                keyword = readCode(codeLines, cycleStart=startLoopIndex + 1, cycleEnd=endLoopIndex, special=True)
+                keyword = readCode(codeLines, stopSignal, cycleStart=startLoopIndex + 1, cycleEnd=endLoopIndex, special=True)
+
+                if stopSignal.is_set():
+                    break
                 
                 if keyword == "nakamais":
                     continue
@@ -192,9 +204,9 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
 
             # izpilda konkrēto funkcijas koda daļu
             if functionReturn == True:
-                keyword, result = readCode(codeLines, cycleStart=start, cycleEnd=end, special=True)
+                keyword, result = readCode(codeLines, stopSignal, cycleStart=start, cycleEnd=end, special=True)
             else:
-                readCode(codeLines, cycleStart=start, cycleEnd=end, special=True)
+                readCode(codeLines, stopSignal, cycleStart=start, cycleEnd=end, special=True)
 
             removeLocalVariables(variable, functionSavedVariables)
 
@@ -280,7 +292,7 @@ def readCode(codeLines: list[str], cycleTime = 0, cycleStart = 0, cycleEnd = 0, 
 
         raise Exception()
 
-def readFile(testfile = False) -> None:
+def readFile(stopSignal: Event, testfile = False) -> None:
 
     """
     nolasa visas koda rindas un aizsūta tās apstrādei
@@ -293,10 +305,7 @@ def readFile(testfile = False) -> None:
     else:
         filepath = getCodeFilePath("realCode.txt")
 
-    # restartē globālos mainīgos
-    variable.clear()
-    functions.clear()
-    printedResult.clear()
+    clearData()
 
     error["errorStatuss"] = False
     error["errorIndex"] = 0
@@ -308,7 +317,7 @@ def readFile(testfile = False) -> None:
         lines = file.readlines()
 
         try:
-            readCode(lines)
+            readCode(lines, stopSignal)
         except:
             error["errorStatuss"] = True
 
@@ -383,14 +392,10 @@ def createVariableInfo() -> dict[str, list[Any]]:
 
     return variableInfo
 
-# priekš testēšanas
-if __name__ == "__main__":
-    readFile(True)
-
-    print(variable)
-    print("")
-    print(functions)
-    print()
-    print(printedResult)
-    print()
-    print(createVariableInfo())
+def clearData() -> None:
+    """
+        izdzēš pseidokoda globālos mainīgos
+    """
+    variable.clear()
+    functions.clear()
+    printedResult.clear()
