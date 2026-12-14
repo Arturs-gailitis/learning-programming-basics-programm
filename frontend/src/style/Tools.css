@@ -1,56 +1,43 @@
-/* atbild par redektora palīgpogu komponenti */
+/* atbiild par pogu bloku */
 .Tools {
-    width: 100vw;
-    min-width: 50%;
-    box-sizing: border-box;
     border-bottom: 2px solid #c3cad3;
-    padding-top: 12px;
-    padding-bottom: 12px;
-    padding-left: 20px;
-    padding-right: 20px;
 }
 
-/* atbild par redektora palīgpogu laukumu */
+/* atbild par pogu sarakstu */
 .ToolList {
     display: flex;
+    align-items: center;
+    padding-top: 20px;
+    padding-left: 25px;
+    padding-bottom: 20px;
     flex-direction: row;
-    gap: 8px;
-    width: 100%;
+    gap: 15px;
 }
 
-/* atbild par katru palīgpogu */
+/* atbild par konkrētu pogu */
 .ToolButtons {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    padding-top: 9px;
-    padding-bottom: 9px;
-    padding-left: 9px;
-    padding-right: 9px;
-    border: 1px solid transparent;
-    border-radius: 8px;
+    width: 35px;
+    height: 35px;
+    border-style: none;
     cursor: pointer;
 }
 
-/* atbild par palīgpogām, kad pelīte ir novietora virs tās */
+/* atbild par pogu, ja kursoru novieto virs tās */
 .ToolButtons:hover {
-    border-color: #565659;
+    border: 1px solid grey;
+    border-radius: 6px;
 }
 
-/* atbild par palīgpogām, kad šīs pogas ir nospiestas */
+/* atbild par pogu, ja to nospiež */
 .ToolButtons:active {
-    background-color: #8C8C91;
+    background-color: lightgrey;
+    border-color: gray;
+    border-radius: 6px;
 }
 
-/* atbild par palīgpogu bildēm */
-.ToolButtons img {
-    width: 22px;
-    height: 22px;
-}
-
-/* atbild par faila input sadaļu */
+/* atbild par faila izvēlēšanas logu */
 .fileInput {
     display: none;
 }

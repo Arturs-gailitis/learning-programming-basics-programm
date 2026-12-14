@@ -1,7 +1,7 @@
-/* atbild par redektoru un mainīgo info */
-#redectorLayout {
+/* atbild par redektoru un datu tabulu novietojumu */
+#redactorDisplay {
   display: flex;
   width: 100vw;
-  box-sizing: border-box;
-  margin-top: 35px;
+  flex-direction: row;
+  margin-top: 2%;
 }

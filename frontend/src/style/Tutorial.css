@@ -1,114 +1,90 @@
-/* atbild par visu pamācības komponenti */
+/* atbild par visu pamācības bloku */
 .Tutorial {
     width: 100vw;
     min-height: 100vh;
-    box-sizing: border-box;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
-    padding-right: 20px;
-    color: black;
-    font-family: 'Times New Roman', Times, serif;
 }
 
-/* atbild par pamācības pašu augšējo nodaļu */
+/* atbild par pamācības augšējo daļu */
 .tutorialHeader {
     width: 100%;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    border-bottom: 2px solid lightgray;
-    margin-left: -20px;
-    margin-right: -20px;
-    padding-left: 20px;
-    padding-right: 20px;
-    padding-bottom: 12px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #c3cad3;    
 }
 
 /* atbild par pamācības virsrakstu */
 #tutorialTitle {
-    color: grey;
+    padding-left: 20px;
+    font-family: 'Times New Roman', Times, serif;
     font-size: 20px;
     font-weight: normal;
+    color: #828487;
 }
 
-/* atbild par atgriešanās pogu */
+/* atbild par pamācības izejas pogu */
 .exitButton {
-    padding-top: 9px;
-    padding-bottom: 9px;
-    padding-left: 14px;
-    padding-right: 14px;
-    margin-bottom: 10px;
-    border: 1px solid grey;
-    border-radius: 8px;
+    margin-right: 20px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: 1px solid gray;
+    border-radius: 6px;
+    color: #828487;
     cursor: pointer;
-    color: grey;
 }
 
-/* atbild par atgriešanās pogu, ja uz tās novieto peli */
-#exitButton:hover {
-    border-color: #565659;
-    border: 2px solid;
-    color: black
+/* atbild par pamācības izejas pogu, ja to nospiež */
+.exitButton:active {
+    background-color: lightgrey;
+    border-color: gray;
+    border-radius: 6px;
 }
 
-/* atbild par atgriešanās pogu, ja to nospieš */
-#exitButton:active {
-    background-color: lightgray;
-}
-
-/* atbild par pamācības satura rādīšanas logu */
+/* atbild par pamācības pogu bloku */
 .tutorialContent {
-    width: 80%;
+    width: 75%;
     height: 75vh;
-    box-sizing: border-box;
+    justify-self: center;
     margin-top: 35px;
-    margin-bottom: 24px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
-    padding-right: 20px;
-    border: 2px solid lightgrey;
+    border: 2px solid #c3cad3;
     border-radius: 8px;
 }
 
 /* atbild par pamācības satura virsrakstu */
-.tutorialContent h2 {
-    align-self: center;
-    margin-bottom: 16px;
-    margin-top: -5px;
-    margin-left: -20px;
-    margin-right: -20px;
+#content {
     padding-left: 20px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid lightgray;
-    color: gray;
+    padding-bottom: 10px;
+    font-family: 'Times New Roman', Times, serif;
     font-size: 16px;
     font-weight: normal;
+    color: #828487;
+    border-bottom: 2px solid #c3cad3;  
 }
 
-/* atbild par pamācību novietošanu */
+/* atbild par pamācības satura pogām */
 .tutorialContentButtons {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    width: 50%;
+    margin-left: 15px;
+    gap: 10px
 }
 
-/* atbild par pamācību sekcijas pogām */
+/* atbild par konkrētu pamācības satura pogu */
 .tutorialContentButton {
     border: none;
     color: blue;
     cursor: pointer;
-    font-size: 16px;
     font-family: 'Times New Roman', Times, serif;
+    font-size: 16px;
 }
 
-/* atbild par pamācības sekciju pogām, ja novieto peli */
+/* atbild par konkrētu pamācības satura pogu ja kursoru novieto virs*/
 .tutorialContentButton:hover {
-    color: darkviolet;
+    color: darkmagenta;
 }

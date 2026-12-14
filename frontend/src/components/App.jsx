@@ -25,7 +25,7 @@ function MainApp() {
       ) : (
       <>
         <Tools text={text} setText={setText} setCodeResult={setCodeResult} setCodeData={setCodeData} setTutorialState={setTutorialState} setErrorText={setErrorText}/>
-        <div id='redectorLayout'>
+        <div id='redactorDisplay'>
           <Redector text={text} setText={setText} />
           <DataInfo data={codeData} />
         </div>

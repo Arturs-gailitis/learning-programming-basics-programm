@@ -148,7 +148,7 @@ function Tutorial({ setTutorialState, userValid , setUserValid }) {
             ) : (
                 tutorialSection == 0 ? (
                     <div className='tutorialContent'>
-                        <h2>Saturs</h2>
+                        <h2 id='content'>Saturs</h2>
                         <div className='tutorialContentButtons'>
                             {createTutorialContentButtons()}
                         </div>

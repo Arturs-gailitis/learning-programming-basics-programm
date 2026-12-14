@@ -52,7 +52,7 @@ function Redector({ text, setText }) {
       <div className="textRedector">
         <div className="lineNummeration" ref={lineNumbersRef} aria-hidden="true">
           {Array.from({ length: lineCount }, (_, index) => (
-            <span id='lineNumber' key={index}>{addLineCount(index)}</span>
+            <span className='lineNumber' key={index}>{addLineCount(index)}</span>
           ))}
         </div>
           <textarea className="redectorTextArea" value={text} onChange={(event) => setText(event.target.value)} onScroll={handleScroll} onKeyDown={createIndentation} wrap="off" spellCheck="false"

@@ -22,7 +22,7 @@ function Console({codeResult, errorText}) {
 
     return (
         <main className='Console'>
-            <div id='Header'>Konsole</div>
+            <div id='header'>Konsole</div>
             {errorText.trim() == '' ? (
                 <textarea value={fixResultFormat(codeResult)} className='TextArea' readOnly wrap='off'></textarea>
             ) : (

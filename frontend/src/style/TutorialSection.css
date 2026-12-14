@@ -1,75 +1,56 @@
-/* atbild par pamācības nodaļas laukumu */
+/* atbild par pamācības info bloku */
 .Content {
-    width: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    width: 80vw;
     min-height: 75vh;
-    box-sizing: border-box;
-    margin-top: 35px;
-    margin-bottom: 24px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
-    padding-right: 20px;
-    border: 2px solid lightgrey;
-    border-radius: 8px;
-}
-
-/* atbild par pamācības nodaļas visiem teorijas elementiem */
-.TutorialArticle {
-    max-width: 95%;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.5;
-}
-
-/* atbild par pamācības nodaļas galveno virsrakstu */
-h2 {
+    margin-top: 30px;
     margin-bottom: 20px;
-    margin-top: -5px;
-    margin-left: -20px;
-    margin-right: -20px;
-    padding-bottom: 12px;
+    border: 2px solid #c3cad3;
+    border-radius: 8px;  
+}
+
+/* atbild par pamācības info virsrakstu */
+.Content h2 {
     padding-left: 20px;
-    border-bottom: 2px solid lightgray;
-    color: gray;
+    padding-bottom: 18px;
+    font-family: 'Times New Roman', Times, serif;
     font-size: 20px;
     font-weight: normal;
+    color: #828487;
+    border-bottom: 2px solid #c3cad3; 
 }
 
-/* atbild par pamācības nodaļas sadaļas virsrakstu */
-h3 {
-    margin-top: 24px;
+/* atbild par visu pamācības info sadaļu */
+.TutorialArticle {
+    max-width: 90%;
+    padding-left: 50px;
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 25px;
+}
+
+/* atbild par visām pamācības info mazajām virsrakstiem */
+.TutorialArticle h3 {
+    margin-top: 10px;
     margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: normal;
     color: #323233;
-    font-size: 20px;
-    font-weight: normal;
 }
 
-/* atbild par pamācības nodaļas parasto tekstu */
-p {
-    margin-top: 8px;
-    margin-bottom: 8px;
-}
-
-/* atbild par pamācības nodaļas koda piemēru laukuu */
+/* atbild par visiem pamācības info koda piemēriem */
 .codeTextArea {
-    margin-top: 16px;
-    margin-bottom: 16px;
     padding-top: 12px;
     padding-bottom: 12px;
     padding-left: 12px;
     border: 1px solid grey;
     border-radius: 6px;
-    white-space: pre;
+    white-space: pre;    
 }
 
-/* atbild par pamācības nodaļas sarakstiem */
-ul, ol {
-    margin-top: 8px;
-}
-
-/* atbild par pamācības nodaļas nummur;etiem sarakstiem */
-ol {
+/* atbild par viisiem pamācības info sarakstiem */
+.TutorialArticle ul, .TutorialArticle ol {
     margin-left: -22px;
+    margin-bottom: 6px;
 }
