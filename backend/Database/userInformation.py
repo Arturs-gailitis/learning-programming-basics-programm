@@ -87,12 +87,12 @@ def createUserInfo(username: str, email: str, password: str) -> tuple[bool, str]
 
 
     cursor.execute(
-        "SELECT * FROM users WHERE username = ?", (username,)
+        "SELECT * FROM users WHERE email = ?", (email,)
     )
     
     secondResult = cursor.fetchone()
 
-    if secondResult is not None:
+    if secondResult is not None and userExists == False:
 
         userExists = True
         errorMessage = "Lietotājs ar tādu epastu eksistē."
