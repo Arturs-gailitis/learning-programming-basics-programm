@@ -1,6 +1,6 @@
 import '../../style/TutorialSection.css'
 
-function ForCycle() {
+function ForCycle({copyCodeExcaple}) {
 
     const code1 = 'cikls i no 1 lidz 10:' + '\n' + '    printet(i)' + '\n' + 'beigas'
     const code2 = 'mainigais rezultāts = 0' + '\n' + 'cikls i no 1 lidz 10:' + '\n' + '    rezultāts = rezultāts + (i + 1)' + '\n' + 'beigas' + '\n' + 'printet(rezultāts)'
@@ -33,6 +33,8 @@ function ForCycle() {
                     {code1}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code1)}>Nokopēt kodu</button>
+
                 <p>
                     Šajā dotajā piemērā cikls izpildīsies 10 reizes. 
                     Lokālais mainīgais <b>i</b> pēc kārtas iegūs vērtības no 1 līdz 10, 
@@ -49,6 +51,8 @@ function ForCycle() {
                     {code2}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code2)}>Nokopēt kodu</button>
+
                 <p>
                     Cikls saskaitīs skaitļus no 1 līdz 10 un pieskaitīs klāt vēl 10. Pēc cikla mainīgā <b>summa</b> vērtība būs 65.
                 </p>
@@ -62,6 +66,8 @@ function ForCycle() {
                 <div className='codeTextArea'>
                     {code3}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code3)}>Nokopēt kodu</button>
 
                 <p>
                     Šajā piemērā mainīgais <b>skaitlis</b> iegūs vērtības no 1 līdz 6.
@@ -78,6 +84,8 @@ function ForCycle() {
                     {code4}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code4)}>Nokopēt kodu</button>
+
                 <p>
                     Kad <b>i</b> ir nepāra skaitlis, tiek izpildīts <b>nakamais</b>, tāpēc konkrētais nepāra skaitlis
                     netiek izvadīts.
@@ -93,6 +101,8 @@ function ForCycle() {
                     {code5}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code5)}>Nokopēt kodu</button>
+
                 <p>
                     Kad <b>i</b> ir kļūst par 5, tiek izpildīts <b>beidz</b>, tāpēc cikls beidzās ātrāk.
                 </p>
@@ -106,6 +116,8 @@ function ForCycle() {
                 <div className='codeTextArea'>
                     {code6}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code6)}>Nokopēt kodu</button>
 
                 <p>
                     Ārējais cikls izpildīsies divas reizes, bet iekšējais cikls katrā ārējā cikla iterācijā izpildīsies vēl trīs reizes.

@@ -1,10 +1,11 @@
 import '../../style/TutorialSection.css'
 
-function Math() {
+function Math({copyCodeExcaple}) {
 
     const code1 = 'mainigais x = 10' + '\n' + 'mainigais y = x + 4'
     const code2 = 'mainigais rezultāts = 5 + 3 * 2' + '\n' + 'mainigais summa = (5 + 3) * 2'
     const code3 = 'mainigais x = "Sveika"' + '\n' + 'mainigais y = "Pasaule"' + '\n' + 'mainigais rezultats = x + " " + y'
+    const code4 = 'mainigais x = 2 + 4' + '\n' + 'mainigais y = 10 - 5' + '\n' + 'mainigais z = 10 * 3' + '\n' + 'mainigais a = 6 / 2'
 
     return (
         <main className='Content'>
@@ -31,6 +32,8 @@ function Math() {
                     <li>dalīšana ar <b>/</b> simbolu <div className='codeTextArea'>{'mainigais a = 6 / 2'}</div></li>
                 </ul>
 
+                <button onClick={() => copyCodeExcaple(code4)}>Nokopēt kodu</button>
+
                 <p>
                     Šajos 4 dotajos piemēros, katrās matemātiskās darbības rezultāts, tiek saglabāts jaunā mainīgāgajā.
                     Tāpēc matemātiskās operācijas var izmantot, lai izveidotu citus mainīgos. 
@@ -47,6 +50,8 @@ function Math() {
                     {code1}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code1)}>Nokopēt kodu</button>
+
                 <h3>Matemātisko darbību izpildes secība</h3>
 
                 <p>
@@ -57,6 +62,8 @@ function Math() {
                 <div className='codeTextArea'>
                     {code2}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code2)}>Nokopēt kodu</button>
 
                 <p>
                     Rezultātā mainīgais <b>rezultāts</b> būs 11, jo reizināšana izpildās pirmā.
@@ -74,6 +81,8 @@ function Math() {
                     {'mainigais f = 10 atlikums 3'}
                 </div>
 
+                <button onClick={() => copyCodeExcaple('mainigais f = 10 atlikums 3')}>Nokopēt kodu</button>
+
                 <p>
                     Rezultātā mainīgais <b>f</b> būs 1, jo 10 nedalās ar 3, bet iepriekšējais skaitlis dalās ar 3.
                 </p>
@@ -88,6 +97,8 @@ function Math() {
                 <div className='codeTextArea'>
                     {code3}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code3)}>Nokopēt kodu</button>
 
                 <p>
                     Rezultātā mainīgais <b>rezultats</b> būs Sveika Pasaule.

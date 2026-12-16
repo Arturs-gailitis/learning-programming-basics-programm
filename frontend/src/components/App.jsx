@@ -21,7 +21,7 @@ function MainApp() {
   return (
     <main>
       {tutorialState == true ? (
-        <Tutorial setTutorialState={setTutorialState} userValid={userValid} setUserValid={setUserValid}/>
+        <Tutorial setTutorialState={setTutorialState} userValid={userValid} setUserValid={setUserValid} setText={setText} setCodeResult={setCodeResult} setCodeData={setCodeData} setErrorText={setErrorText}/>
       ) : (
       <>
         <Tools text={text} setText={setText} setCodeResult={setCodeResult} setCodeData={setCodeData} setTutorialState={setTutorialState} setErrorText={setErrorText}/>

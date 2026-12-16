@@ -1,6 +1,6 @@
 import '../../style/TutorialSection.css'
 
-function Comparison() {
+function Comparison({copyCodeExcaple}) {
 
     const code1 = 'mainigais skaitlis = 5' + '\n' + 'ja skaitlis vienads 5 tad' + '\n' + '    printet("Skaitlis ir 5")' + '\n' + 'beigas'
     const code2 = 'mainigais temperatura = 20' + '\n' + 'ja temperatura lielaks 25 tad' + '\n' + '    printet("Ir karsts")' + '\n' + 'citadi ja temperatura vismaz 15 tad' + '\n' + '    printet("Ir silts")' + '\n' + 'citadi' + '\n' + '    printet("Ir vēss")' + '\n' + 'beigas'
@@ -31,6 +31,8 @@ function Comparison() {
                     {code1}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code1)}>Nokopēt kodu</button>
+
                 <p>
                     Tā kā <b>skaitlis</b> ir vienāds ar 5, konsolē tiks izvadīts teksts <b>Skaitlis ir 5</b>.
                 </p>
@@ -52,6 +54,8 @@ function Comparison() {
                     {code2}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code2)}>Nokopēt kodu</button>
+
                 <p>
                     Šajā piemērā temperatūra ir 20, tāpēc tiks izpildīts <b>citadi ja</b> zars un konsolē parādīsies
                     teksts <b>Ir silts</b>.
@@ -66,6 +70,8 @@ function Comparison() {
                 <div className='codeTextArea'>
                     {code3}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code3)}>Nokopēt kodu</button>
 
                 <p>
                     Vispirms tiek pārbaudīts, vai skaitlis ir pozitīvs. Pēc tam iekšējais bloks pārbauda,

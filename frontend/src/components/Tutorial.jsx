@@ -12,7 +12,7 @@ import Login from './Login.jsx'
 
 import '../style/Tutorial.css'
 
-function Tutorial({ setTutorialState, userValid , setUserValid }) {
+function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeResult, setCodeData, setErrorText }) {
 
     const [tutorialSection, setTutorialSection] = useState(0)
     const [tutorialName, setTutorialName] = useState('')
@@ -99,37 +99,49 @@ function Tutorial({ setTutorialState, userValid , setUserValid }) {
         }
     }
 
+    // nokopē koda piemēru un aizsūta lietotāju uz redektoru
+    function copyCodeExcaple(code) {
+
+        setCodeResult([])
+        setCodeData([])
+        setErrorText('')
+
+        setText(code)
+        setTutorialState(false)
+    }
+
     // funkcija ar kuru ieliek uz ekrāna atbilstošo nodaļu
     function showTutorialSection (sectionNumber) {
 
         switch (sectionNumber) {
 
             case (1):
-                return <Variables/>
+                return <Variables copyCodeExcaple={copyCodeExcaple}/>
 
             case (2):
-                return <Math/>
+                return <Math copyCodeExcaple={copyCodeExcaple}/>
 
             case (3):
-                return <Logical/>
+                return <Logical copyCodeExcaple={copyCodeExcaple}/>
 
             case (4):
-                return <Comparison/>
+                return <Comparison copyCodeExcaple={copyCodeExcaple}/>
             
             case (5):
-                return <ForCycle/>
+                return <ForCycle copyCodeExcaple={copyCodeExcaple}/>
 
             case (6):
-                return <WhileCycle/>
+                return <WhileCycle copyCodeExcaple={copyCodeExcaple}/>
             
             case (7):
-                return <Function/>
+                return <Function copyCodeExcaple={copyCodeExcaple}/>
             
             case (8):
-                return <Array/>
+                return <Array copyCodeExcaple={copyCodeExcaple}/>
         }
     }
 
+    // nomaina titula virsrakstu atkarībā no situācijas
     function setTitleText() {
 
         if (userValid == false) {

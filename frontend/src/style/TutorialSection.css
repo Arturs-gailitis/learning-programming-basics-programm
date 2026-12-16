@@ -49,6 +49,25 @@
     white-space: pre;    
 }
 
+/* atbild par pamācību piemēru kodu kopēšanas pogām */
+.TutorialArticle button {
+    margin-top: 10px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-family: 'Times New Roman', Times, serif;
+    color: black;
+    border: 1px solid gray;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* atbild par pamācību piemēru kodu kopēšanas pogām, kad tos nospiež */
+.TutorialArticle button:active {
+    background-color: lightgrey;
+}
+
 /* atbild par viisiem pamācības info sarakstiem */
 .TutorialArticle ul, .TutorialArticle ol {
     margin-left: -22px;

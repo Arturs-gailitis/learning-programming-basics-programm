@@ -1,10 +1,11 @@
 import '../../style/TutorialSection.css'
 
-function Logical() {
+function Logical({copyCodeExcaple}) {
 
     const code1 = 'mainigais pareizs = patiess' + '\n' + 'mainigais nepareizs = nepatiess'
     const code2 = 'mainigais a = patiess un patiess' + '\n' + 'mainigais b = nepatiess vai patiess'
     const code3 = 'mainigais l = 11.1 lielaks 11' + '\n' + 'mainigais m = 0.9 mazaks 1'
+    const code4 = 'mainigais x = 3 vienads 3' + '\n' + 'mainigais y = 3 nevienads 8' + '\n' + code3 + '\n' + 'mainigais minimālais = 19 vismaz 19' + '\n' + 'mainigais liels = 14 neparsniedz 20'
 
     return (
         <main className='Content'>
@@ -29,6 +30,8 @@ function Logical() {
                     {code1}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code1)}>Nokopēt kodu</button>
+
                 <h3>Loģiskās darbības ar un, vai </h3>
 
                 <p>
@@ -40,6 +43,8 @@ function Logical() {
                 <div className='codeTextArea'>
                     {code2}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code2)}>Nokopēt kodu</button>
 
                 <p>
                     Mainīgā <b>a</b> vērtība būs <b>patiess</b>, jo abi salīdzinājumi ir patiesi.
@@ -74,6 +79,8 @@ function Logical() {
                     </li>
                 </ul>
 
+                <button onClick={() => copyCodeExcaple(code4)}>Nokopēt kodu</button>
+
                 <h3>Vairāku salīdzinājuu izmantošana</h3>
 
                 <p>
@@ -84,6 +91,8 @@ function Logical() {
                 <div className='codeTextArea'>
                     {'mainigais rezultats = (5 lielaks 3) un (2 mazaks 4)'}
                 </div>
+
+                <button onClick={() => copyCodeExcaple('mainigais rezultats = (5 lielaks 3) un (2 mazaks 4)')}>Nokopēt kodu</button>
 
                 <p>
                     Šajā situācijā sākumā salīdzinās kas atrodās abās iekavās un tad abus salīdzinās ar <b>un</b> atlsēgvārdu.

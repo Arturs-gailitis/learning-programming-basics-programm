@@ -1,6 +1,6 @@
 import '../../style/TutorialSection.css'
 
-function Array() {
+function Array({copyCodeExcaple}) {
 
     const code1 = 'mainigais skaitli = [1, 2, 3, 4]' + '\n' + 'mainigais vardi = ["viens", "divi", "trīs"]' + '\n' + 'mainigais tukss = []'
     const code2 = 'mainigais skaitli = [10, 20, 30]' + '\n' + 'mainigais x = skaitli[0]' + '\n' + 'mainigais y = skaitli[2]' + '\n' + 'printet(x)' + '\n' + 'printet(y)'
@@ -30,6 +30,8 @@ function Array() {
                     {code1}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code1)}>Nokopēt kodu</button>
+
                 <h3>Masīva elementu iegūšana</h3>
                 <p>
                     Lai iegūtu elementu no masīva ir jāizmanto indekss, kas sākas ar 0.
@@ -39,6 +41,8 @@ function Array() {
                 <div className='codeTextArea'>
                     {code2}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code2)}>Nokopēt kodu</button>
 
                 <p>
                     Šajā piemērā <b>x</b> iegūst vērtību 10, bet <b>y</b> - vērtību 30.
@@ -52,6 +56,8 @@ function Array() {
                 <div className='codeTextArea'>
                     {code3}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code3)}>Nokopēt kodu</button>
 
                 <p>
                     Pēc šīs darbības masīva otrais elements ar indeksu 1 atradīsies vērtība 10 nevis vērtība 2.
@@ -67,6 +73,8 @@ function Array() {
                     {code4}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code4)}>Nokopēt kodu</button>
+
                 <p>
                     Funkcija <b>ielikt()</b> pievieno tikai vērtības masīva beigās, tāpēc pēc koda izpildes masīvs būs [1, 2, 3, 4].
                 </p>
@@ -80,6 +88,8 @@ function Array() {
                 <div className='codeTextArea'>
                     {code5}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code5)}>Nokopēt kodu</button>
 
                 <p>
                     Pēc <b>izmest()</b> izpildes masīvā paliks [1, 2, 3], jo <b>izmest()</b> tikai noņem 
@@ -95,6 +105,8 @@ function Array() {
                 <div className='codeTextArea'>
                     {code6}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code6)}>Nokopēt kodu</button>
 
                 <p>
                     Šajā piemērā <b>kamer</b> cikls izvadīs visus masīva elementus, nezinot cik daudz masīvā atrodās elementi.

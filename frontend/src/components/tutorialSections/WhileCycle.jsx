@@ -1,6 +1,6 @@
 import '../../style/TutorialSection.css'
 
-function WhileCycle() {
+function WhileCycle({copyCodeExcaple}) {
 
     const code1 = 'mainigais i = 1' + '\n' + 'kamer i mazaks 10 tad' + '\n' + '    printet(i)' + '\n' + '    i = i + 1' + '\n' + 'beigas'
     const code2 = 'mainigais i = 0' + '\n' + 'kamer i mazaks 10 tad' + '\n' + '    i = i + 1' + '\n' + '    ja i vienads 3 tad' + '\n' + '        nakamais' + '\n' + '    citadi ja i vienads 5 tad' + '\n' + '        beidz' + '\n' + '    beigas' + '\n' + '    printet(i)' + '\n' + 'beigas'
@@ -27,6 +27,8 @@ function WhileCycle() {
                     {code1}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code1)}>Nokopēt kodu</button>
+
                 <p>
                     Cikls izvadīs skaitļus no 1 līdz 9. Pēc tam, kad <b>i</b> ir ķļuvis par 6,
                     cikla nodefinētais nosacījums vairs nebūs patiess un cikls automātiski beigsies.
@@ -48,6 +50,8 @@ function WhileCycle() {
                 <div className='codeTextArea'>
                     {code2}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code2)}>Nokopēt kodu</button>
 
                 <p>
                     Kad <b>i</b> kļūst par 3, tiek izpildīts <b>nakamais</b>, tāpēc skaitlis 3 netiek izvadīts.

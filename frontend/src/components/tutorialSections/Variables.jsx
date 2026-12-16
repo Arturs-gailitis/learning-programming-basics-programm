@@ -1,11 +1,12 @@
 import '../../style/TutorialSection.css'
 
-function Variables() {
+function Variables({copyCodeExcaple}) {
 
     const code1 = 'mainigais vards = "Pēteris"' + '\n' + 'mainigais vecums = 21'
     const code2 = 'mainigais x = 3' + '\n' + 'x = 13'
     const code3 = 'printet("Sveika pasaule")' + '\n' + 'mainigais cipars = 2' + '\n' + 'printet(cipars)' + '\n' + 'printet("Rezultāts: " + cipars)'
     const code4 = 'mainigais brauc = patiess' + '\n' + 'mainigais brauc = nepatiess'
+    const code5 = 'mainigais skaits = 10' + '\n' + 'mainigais cena = 1.56' + '\n' + 'mainigais nosaukums = "Piens"' + '\n' + code4
 
     return (
         <main className='Content'>
@@ -27,6 +28,8 @@ function Variables() {
                 <div className='codeTextArea'>
                     {code1}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code1)}>Nokopēt kodu</button>
 
                 <p>
                     Šajā piemērā tika izveidoti divi mainīgie: <b>vards</b> satur teksta vērtību, bet <b>vecums</b> satur 
@@ -57,6 +60,8 @@ function Variables() {
                     </li>
                 </ul>
 
+                <button onClick={() => copyCodeExcaple(code5)}>Nokopēt kodu</button>
+
                 <h3>Mainīgo izmantošana</h3>
                 <p>
                     Pēc nodefinēšanas, mainīgos var izmantot citās komandās.
@@ -69,6 +74,8 @@ function Variables() {
                     {code2}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code2)}>Nokopēt kodu</button>
+
                 <h3>Rezultāta izvadīšana konsolē</h3>
                 <p>
                     Lai koda rezultāts parādītos konsolē, ir jāizmanto funkcija <b>printet()</b>.
@@ -78,6 +85,8 @@ function Variables() {
                 <div className='codeTextArea'>
                     {code3}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code3)}>Nokopēt kodu</button>
 
                 <p>
                     Rezultātā konsolē parādīsies atbilde šādā secībā:

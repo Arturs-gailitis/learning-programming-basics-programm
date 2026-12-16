@@ -1,6 +1,6 @@
 import '../../style/TutorialSection.css'
 
-function Function() {
+function Function({copyCodeExcaple}) {
 
     const code1 = 'funkcija testēšana():' + '\n' + '    printet("Sveika pasaule!")' + '\n' + 'funkcijas beigas' + '\n' + 'testēšana()'
     const code2 = 'funkcija arguments(teksts):' + '\n' + '    printet("Sveiks, " + teksts)' + '\n' + 'funkcijas beigas' + '\n' + 'arguments("Jāni")'
@@ -30,6 +30,8 @@ function Function() {
                     {code1}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code1)}>Nokopēt kodu</button>
+
                 <p>
                     Kods kas atrodās funkcijā netiek izpildīta, kad šo funkciju nodefinē.
                     Tas tikai tiek izpildīts, kad konkrēto funkciju izsauc.
@@ -44,6 +46,8 @@ function Function() {
                 <div className='codeTextArea'>
                     {code2}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code2)}>Nokopēt kodu</button>
 
                 <p>
                     Izsaucot funkciju <b>argumenti()</b>, teksts <b>Jāni</b> tiek nodots parametram <b>teksts</b>.
@@ -60,6 +64,8 @@ function Function() {
                     {code3}
                 </div>
 
+                <button onClick={() => copyCodeExcaple(code3)}>Nokopēt kodu</button>
+
                 <p>
                     Funkcija 1 un 9 saskaitīs un konsolē izvadīs rezultātu 10.
                 </p>
@@ -74,6 +80,8 @@ function Function() {
                 <div className='codeTextArea'>
                     {code4}
                 </div>
+
+                <button onClick={() => copyCodeExcaple(code4)}>Nokopēt kodu</button>
 
                 <p>
                     Funkcija <b>reiz()</b> atgriež reizināšanas rezultātu. Atgriezto vērtību var saglabāt mainīgajā.
