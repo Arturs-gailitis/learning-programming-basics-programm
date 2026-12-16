@@ -137,7 +137,7 @@ def main() -> FastAPI:
         errorMessages = [errorMessage]
 
         if resultStatuss == False:
-            errorMessages.append("Pameiģini vēlreiz.")
+            errorMessages.append("Pamēģini vēlreiz.")
 
         return {
             "result": resultStatuss,
