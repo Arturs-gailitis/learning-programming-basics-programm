@@ -29,6 +29,10 @@ function DataInfo({ data }) {
                 }
             }
 
+            if (changedArray.length == 0) {
+                return "[" + "]"
+            }
+
             for (let i = 0; i < changedArray.length; i++) {
 
                 if (i == 0) {
@@ -41,6 +45,11 @@ function DataInfo({ data }) {
             result = result + "]"
 
             return result
+        
+        // skatās vai vērtība ir pārvērsta par veselu skaitli pat ja vajag tas būt kā daļskaitlis
+        } else if (type == "daļskaitlis" && Number.isInteger(value)) {
+
+            return value + ".0"
         }
 
         return String(value)
