@@ -1,0 +1,3 @@
+mainigais x = 10
+
+printet(x)

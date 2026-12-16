@@ -1,0 +1,7 @@
+mainigais x = "Sveika"
+
+mainigais y = "Pasaule"
+
+mainigais z = x + y
+
+printet(z)

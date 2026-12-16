@@ -1,0 +1,7 @@
+mainigais x = 5 nevienads 3
+
+mainigais y = 2 lielaks 5
+
+mainigais z = x un y
+
+printet(z)

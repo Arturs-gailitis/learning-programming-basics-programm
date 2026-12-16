@@ -1,0 +1,6 @@
+mainigais x = [1, 4, 8, 46, 10]
+mainigais y = 1
+mainigais z = x[y]
+x[y] = y
+printet(z)
+printet(x)

@@ -1,0 +1,7 @@
+mainigais x = 6
+
+mainigais y = 2
+
+mainigais z = x atlikums y
+
+printet(z)

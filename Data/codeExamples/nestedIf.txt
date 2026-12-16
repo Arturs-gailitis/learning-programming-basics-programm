@@ -1,0 +1,15 @@
+mainigais x = 9
+mainigais y = 6
+mainigais z = 0
+
+ja x - 2 lielaks 0 tad
+    ja y atlikums 2 vienads 0 tad
+        z = 2
+    citadi
+        z = 1
+    beigas
+citadi
+    z = 0
+beigas
+
+printet(z)

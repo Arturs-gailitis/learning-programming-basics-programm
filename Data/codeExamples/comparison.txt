@@ -1,0 +1,7 @@
+mainigais x = 5 
+
+mainigais y = 3
+
+mainigais z = x vienads y
+
+printet(x)

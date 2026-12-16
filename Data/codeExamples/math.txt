@@ -1,0 +1,7 @@
+mainigais x = 13
+
+mainigais y = 2
+
+mainigais z = x + y
+
+printet(x)

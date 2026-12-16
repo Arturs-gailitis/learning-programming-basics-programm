@@ -1,0 +1,10 @@
+mainigais x = 5
+mainigais y = 0
+
+mainigais z = 0
+
+cikls i no y lidz x:
+    z = z + i
+beigas
+
+printet(z)

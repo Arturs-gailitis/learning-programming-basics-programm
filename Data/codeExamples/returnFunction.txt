@@ -1,0 +1,8 @@
+atgriezta funkcija pakape(x):
+    mainigais c = x * x
+    atgriezt c
+funkcijas beigas
+
+mainigais x = 2
+mainigais z = pakape(x)
+printet(z) 

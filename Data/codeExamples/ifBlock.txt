@@ -1,0 +1,9 @@
+mainigais x = 3
+
+ja x lielaks 2 tad
+    printet("Rezultāts ir lielāks par 2")
+citadi ja x vienads 2 tad
+    printet("Rezultats ir 2")
+citadi
+    printet("Rezultāts nav nevienam atbilstošs")
+beigas

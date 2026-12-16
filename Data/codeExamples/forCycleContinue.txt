@@ -1,0 +1,14 @@
+mainigais x = 5
+mainigais y = 0
+
+mainigais z = 0
+
+cikls i no y lidz x:
+    ja i vismaz 2 tad
+        z = z + i 
+    citadi
+        nakamais
+    beigas
+beigas
+
+printet(z)

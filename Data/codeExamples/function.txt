@@ -1,0 +1,8 @@
+funkcija mat(x, y):
+    mainigais z = x + y
+    printet("Rezultāts: " + z)
+funkcijas beigas
+
+mainigais x = 1
+mainigais y = 2
+mat(x, y)

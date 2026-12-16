@@ -1,0 +1,9 @@
+mainigais x = [1, 4, 8, 46, 10]
+mainigais y = 100
+mainigais z = izmers(x)
+
+izmest(x)
+ielikt(x, y)
+
+printet(z)
+printet(x)

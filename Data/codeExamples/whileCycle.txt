@@ -1,0 +1,10 @@
+mainigais x = 2
+mainigais y = 4
+mainigais z = 0
+
+kamer x mazaks y tad
+    z = z + 1
+    x = x + 1
+beigas
+
+printet(z)
