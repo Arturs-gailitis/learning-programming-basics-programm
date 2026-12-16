@@ -85,7 +85,7 @@ def main() -> FastAPI:
         stopSignal.set()
 
     @mainAPI.post("/verifyUser")
-    def verify(request: VerifyUser) -> dict[str, bool | str]:
+    def verify(request: VerifyUser) -> dict[str, bool | list[str]]:
 
         """
             nostrādās, ja no frontend atsūtīs lietotāja verifikācijas pieprasījumu
@@ -96,16 +96,25 @@ def main() -> FastAPI:
 
         resultSet = verifyUser(userInformation, password)
 
-        errorMessage = ""
+        errorMessages = []
+
+        usernameAndEmailError = "Nav pareizs lietotājvārds vai epasts."
+        passwordError = "Nav pareiza parole."
+        tryAgainMessage = "Pamēģini vēlreiz."
 
         if resultSet[0] == 0 and resultSet[1] == False:
-            errorMessage = "Nav pareizs lietotājvārds vai epasts. Pamēģini vēlreiz."
+
+            errorMessages.append(usernameAndEmailError)
+            errorMessages.append(tryAgainMessage)
+
         elif resultSet[0] == 1 and resultSet[1] == False:
-            errorMessage = "Nav pareiza parole. Pamēģini vēlreiz."
+            
+            errorMessages.append(passwordError)
+            errorMessages.append(tryAgainMessage)
 
         return {
             "result": resultSet[1],
-            "errorMessage": errorMessage
+            "errorMessage": errorMessages
         }
 
 

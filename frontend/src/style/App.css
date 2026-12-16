@@ -1,7 +1,7 @@
 /* atbild par redektoru un datu tabulu novietojumu */
 #redactorDisplay {
-  display: flex;
-  width: 100vw;
-  flex-direction: row;
-  margin-top: 2%;
+    display: flex;
+    width: 100vw;
+    flex-direction: row;
+    margin-top: 2%;
 }

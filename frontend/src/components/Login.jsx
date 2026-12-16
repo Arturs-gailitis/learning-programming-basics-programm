@@ -18,9 +18,14 @@ function Login({setUserValid}) {
         const response = await verifyUser(usernameOrEmail, password)
 
         if (response.result == true) {
+
             setUserValid(true)
+
         } else {
-            setErrorMessage(response.errorMessage)
+            
+            const errorMessages = response.errorMessage
+            const message = errorMessages[0] + '\n' + errorMessages[1]
+            setErrorMessage(message)
         }
 
     }

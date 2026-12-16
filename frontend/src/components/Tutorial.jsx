@@ -130,10 +130,21 @@ function Tutorial({ setTutorialState, userValid , setUserValid }) {
         }
     }
 
+    function setTitleText() {
+
+        if (userValid == false) {
+            return 'Pieslēgšanās'
+        } else if (tutorialName == '') {
+            return 'Pamācības Satura Rādītājs'
+        } else {
+            return tutorialName
+        }
+    }
+
     return (
         <main className='Tutorial'>
             <div className='tutorialHeader'>
-                <h1 id='tutorialTitle'>{tutorialName == '' ? "Pamācības Satura Rādītājs" : tutorialName}</h1>
+                <h1 id='tutorialTitle'>{setTitleText()}</h1>
 
                 {tutorialSection == 0 ? (
                     <button className='exitButton' onClick={() => setTutorialState(false)}>Atgriezties</button>
