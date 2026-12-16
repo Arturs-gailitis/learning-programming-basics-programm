@@ -4,13 +4,14 @@ import { verifyUser } from '../API/apiConnection'
 
 import "../style/Form.css"
 
-function Login({setUserValid}) {
+function Login({setUserValid, setRegisterState}) {
 
     const [usernameOrEmail, setUserNameOrEmail] = useState('')
     const [password, setPassword] = useState('')
 
     const [errorMessage, setErrorMessage] = useState('') 
 
+    // funkcija kas pārbauda vai ir tāds lietotājs pēc norādītās informācijas
     async function validateUser(event) {
 
         event.preventDefault()
@@ -47,6 +48,8 @@ function Login({setUserValid}) {
                     <input className="formInput" type="password" required onChange={(event) => setPassword(event.target.value)}></input>
 
                     <button className="formButton" type='submit'>Pieslēgties</button>
+
+                    <button className='formButton' onClick={() => setRegisterState(true)}>Izveido jaunu kontu</button>
                 </form>
 
             </div>

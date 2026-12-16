@@ -1,6 +1,7 @@
 from argon2 import PasswordHasher
 
-from codeExamples import getCodeExamplePath, createConnectionAndCursor
+from codeExamples import getCodeExamplePath
+from userInformation import createConnectionAndCursor
 
 def createUserTable(username: str, email: str, password: str) -> None:
 
@@ -15,7 +16,7 @@ def createUserTable(username: str, email: str, password: str) -> None:
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT NOT NULL UNIQUE,
-            email TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
             password TEXT NOT NULL
             )
         """
@@ -23,8 +24,10 @@ def createUserTable(username: str, email: str, password: str) -> None:
 
     connction.commit()
 
+    # priekš paroļu noslēpšamas
     hashing = PasswordHasher()
 
+    # pārvērš paroli par nesaprotamu simbolu virkni
     hashedPassword = hashing.hash(password)
 
     cursor.execute("INSERT INTO users (username, email, password) VALUES (?, ?, ?)", (username, email, hashedPassword))

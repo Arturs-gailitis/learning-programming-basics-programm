@@ -1,6 +1,6 @@
 from language.code_reader import readFile, getPrintedResult, createVariableInfo, getError, getErrorLine
 from language.codeWritter import writeCode, deleteCode
-from Database.userInformation import verifyUser
+from Database.userInformation import verifyUser, createUserInfo
 
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -17,6 +17,10 @@ class VerifyUser(BaseModel):
     usernameOrEmail: str
     password: str
 
+class CreateUser(BaseModel):
+    username: str
+    email: str
+    password: str
 
 def main() -> FastAPI:
 
@@ -117,8 +121,29 @@ def main() -> FastAPI:
             "errorMessage": errorMessages
         }
 
+    @mainAPI.post("/createUser")
+    def createUser(request: CreateUser) -> dict[str, bool | list[str]]:
+
+        """
+            nostrādā, ja tiek veidots jauns lietotāja konts
+        """
+
+        username = request.username
+        email = request.email
+        password = request.password
+
+        resultStatuss, errorMessage = createUserInfo(username, email, password)
+
+        errorMessages = [errorMessage]
+
+        if resultStatuss == False:
+            errorMessages.append("Pameiģini vēlreiz.")
+
+        return {
+            "result": resultStatuss,
+            "errorMessage": errorMessages
+        }
 
     return mainAPI
-
 
 mainAPI = main()

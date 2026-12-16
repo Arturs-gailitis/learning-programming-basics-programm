@@ -1,23 +1,7 @@
-from sqlite3 import connect, Connection, Cursor
 from pathlib import Path
 from typing import Any
 
-from userInformation import getDatabasePath
-
-def createConnectionAndCursor() -> tuple[Connection, Cursor]:
-
-    """
-        izveido priekš datubāzes savienojumu un kursoru
-    """
-
-    connection = connect(getDatabasePath("database.sqlite"))
-
-    # maina datubāžu iestatījumu
-    connection.execute("PRAGMA foreign_keys = ON")
-    
-    cursor = connection.cursor()
-
-    return connection, cursor
+from userInformation import createConnectionAndCursor
 
 def getCodeExamplePath(fileName = "") -> list[Path] | Path:
 

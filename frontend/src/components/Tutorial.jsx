@@ -9,13 +9,14 @@ import WhileCycle from './tutorialSections/WhileCycle.jsx'
 import Function from './tutorialSections/Function.jsx'
 import Array from './tutorialSections/Array.jsx'
 import Login from './Login.jsx'
+import Register from './Register.jsx'
 
 import '../style/Tutorial.css'
 
 function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeResult, setCodeData, setErrorText }) {
 
     const [tutorialSection, setTutorialSection] = useState(0)
-    const [tutorialName, setTutorialName] = useState('')
+    const [userRegisterState, setRegisterState] = useState(false)
 
     const titles = [
         'Mainīgie un printēšana',
@@ -38,65 +39,13 @@ function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeR
         for (let i = 0; i < count; i++) {
 
             contentaList.push(
-                <button key={i} className='tutorialContentButton' onClick={() => changeTutorialSectionState(i + 1)}>
+                <button key={i} className='tutorialContentButton' onClick={() => setTutorialSection(i + 1)}>
                     {(i + 1) + ". " + titles[i]}
                 </button>
             )
         }
 
         return contentaList
-    }
-
-    // funkcija, kas nomaina virsrakstu un nodefinē pamācības sekcijas nummuru
-    function changeTutorialSectionState(section) {
-
-        switch (section) {
-
-            case (0):
-                setTutorialName("Pamācības Satura Rādītājs")
-                setTutorialSection(0)
-                break
-            
-            case (1):
-                setTutorialName(titles[0])
-                setTutorialSection(1)
-                break
-
-            case (2):
-                setTutorialName(titles[1])
-                setTutorialSection(2)
-                break
-
-            case (3):
-                setTutorialName(titles[2])
-                setTutorialSection(3)
-                break
-
-            case (4):
-                setTutorialName(titles[3])
-                setTutorialSection(4)
-                break
-
-            case (5):
-                setTutorialName(titles[4])
-                setTutorialSection(5)
-                break
-
-            case (6):
-                setTutorialName(titles[5])
-                setTutorialSection(6)
-                break
-
-            case (7):
-                setTutorialName(titles[6])
-                setTutorialSection(7)
-                break
-
-            case (8):
-                setTutorialName(titles[7])
-                setTutorialSection(8)
-                break
-        }
     }
 
     // nokopē koda piemēru un aizsūta lietotāju uz redektoru
@@ -111,7 +60,7 @@ function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeR
     }
 
     // funkcija ar kuru ieliek uz ekrāna atbilstošo nodaļu
-    function showTutorialSection (sectionNumber) {
+    function showTutorialSection(sectionNumber) {
 
         switch (sectionNumber) {
 
@@ -144,12 +93,37 @@ function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeR
     // nomaina titula virsrakstu atkarībā no situācijas
     function setTitleText() {
 
-        if (userValid == false) {
+        if (userValid == false && userRegisterState == false) {
             return 'Pieslēgšanās'
-        } else if (tutorialName == '') {
+        } else if (userValid == false && userRegisterState == true) {
+            return 'Reģistrācija'
+        } else if (tutorialSection == 0) {
             return 'Pamācības Satura Rādītājs'
         } else {
-            return tutorialName
+            return titles[tutorialSection - 1]
+        }
+    }
+
+    // funkcija, kas maina pamācības sekcijas
+    function switchTutorialSections() {
+
+        if (userValid == false && userRegisterState == false) {
+            return <Login setUserValid={setUserValid} setRegisterState={setRegisterState}/>
+        } else if (userValid == false && userRegisterState == true) {
+            return <Register setUserValid={setUserValid} setRegisterState={setRegisterState}/>
+        } else if (tutorialSection == 0) {
+
+            return (
+                <div className='tutorialContent'>
+                    <h2 id='content'>Saturs</h2>
+                    <div className='tutorialContentButtons'>
+                        {createTutorialContentButtons()}
+                    </div>
+                </div>
+            )
+
+        } else {
+            return showTutorialSection(tutorialSection)
         }
     }
 
@@ -161,25 +135,12 @@ function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeR
                 {tutorialSection == 0 ? (
                     <button className='exitButton' onClick={() => setTutorialState(false)}>Atgriezties</button>
                 ) : (
-                    <button className='exitButton' onClick={() => changeTutorialSectionState(0)}>Atgriezties uz pamācības saturu</button>
+                    <button className='exitButton' onClick={() => setTutorialSection(0)}>Atgriezties uz pamācības saturu</button>
                 )}
 
             </div>
 
-            {userValid == false ? (
-                <Login setUserValid={setUserValid}/>
-            ) : (
-                tutorialSection == 0 ? (
-                    <div className='tutorialContent'>
-                        <h2 id='content'>Saturs</h2>
-                        <div className='tutorialContentButtons'>
-                            {createTutorialContentButtons()}
-                        </div>
-                    </div>
-                ) : (
-                    showTutorialSection(tutorialSection)
-                )
-            )}
+            {switchTutorialSections()}
         </main>
     )
 }

@@ -1,4 +1,4 @@
-from sqlite3 import connect
+from sqlite3 import connect, Connection, Cursor
 from pathlib import Path
 from argon2 import PasswordHasher
 
@@ -14,6 +14,21 @@ def getDatabasePath(name: str) -> Path:
 
     return file
 
+def createConnectionAndCursor() -> tuple[Connection, Cursor]:
+
+    """
+        izveido priekš datubāzes savienojumu un kursoru
+    """
+
+    connection = connect(getDatabasePath("database.sqlite"))
+
+    # maina datubāžu iestatījumu
+    connection.execute("PRAGMA foreign_keys = ON")
+    
+    cursor = connection.cursor()
+
+    return connection, cursor
+
 def verifyUser(usernameOrEmail: str, password: str) -> tuple[int, bool]:
 
     """
@@ -22,14 +37,14 @@ def verifyUser(usernameOrEmail: str, password: str) -> tuple[int, bool]:
 
     encription = PasswordHasher()
 
-    connection = connect(getDatabasePath("database.sqlite"))
-    cursor = connection.cursor()
+    connection, cursor = createConnectionAndCursor()
 
     cursor.execute(
         "SELECT * FROM users WHERE username = ? OR email = ?", (usernameOrEmail, usernameOrEmail)
     )
 
     foundUser = cursor.fetchone()
+    connection.close()
 
     if foundUser is not None:
 
@@ -37,6 +52,7 @@ def verifyUser(usernameOrEmail: str, password: str) -> tuple[int, bool]:
 
         passwordsMatch = False
 
+        # pārbauda vai ir vienāda parole
         try:
             passwordsMatch = encription.verify(hashedPassword, password)
             return 1, passwordsMatch
@@ -46,3 +62,55 @@ def verifyUser(usernameOrEmail: str, password: str) -> tuple[int, bool]:
         
     else:
         return 0, False
+
+def createUserInfo(username: str, email: str, password: str) -> tuple[bool, str]:
+
+    """
+        izveido jaunu lietotāja ierakstu
+    """
+
+    connection, cursor = createConnectionAndCursor()
+
+    userExists = False
+    errorMessage = ""
+
+    cursor.execute(
+        "SELECT * FROM users WHERE username = ?", (username,)
+    )
+
+    firstResult = cursor.fetchone()
+
+    if firstResult is not None:
+
+        userExists = True
+        errorMessage = "Lietotājs ar tādu lietotāja vārdu eksistē."
+
+
+    cursor.execute(
+        "SELECT * FROM users WHERE username = ?", (username,)
+    )
+    
+    secondResult = cursor.fetchone()
+
+    if secondResult is not None:
+
+        userExists = True
+        errorMessage = "Lietotājs ar tādu epastu eksistē."
+
+    if userExists != True:
+
+        encript = PasswordHasher()
+        hashedPassword = encript.hash(password)
+
+        cursor.execute(
+            "INSERT INTO users (username, email, password) VALUES (?, ?, ?)", (username, email, hashedPassword)
+        )
+
+        connection.commit()
+        connection.close()
+
+        return True, ""
+
+    else :
+
+        return False, errorMessage

@@ -34,3 +34,17 @@ export async function verifyUser(usernameOrEmail, password) {
 
     return result
 }
+
+// aizsūta pieprasījumu, ka vajag veidot jaunu lietotāja kontu
+export async function createNewUser(username, email, password) {
+    
+    const result = fetch(ApiAdress + '/createUser', {
+        method: 'POST',
+        headers: {
+            'Content-type': 'application/json'
+        },
+        body: JSON.stringify({username, email, password})
+    }).then(response => response.json())
+
+    return result
+}
