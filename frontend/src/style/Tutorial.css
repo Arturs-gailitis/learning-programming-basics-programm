@@ -88,3 +88,14 @@
 .tutorialContentButton:hover {
     color: darkmagenta;
 }
+
+/* atbild par vietu, kur atrodās eksperimentālās daļas piemēri */
+#experimentalArea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}

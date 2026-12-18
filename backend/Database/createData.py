@@ -1,7 +1,7 @@
 from argon2 import PasswordHasher
 
-from codeExamples import getCodeExamplePath
-from userInformation import createConnectionAndCursor
+from Database.codeExamples import getCodeExamplePath
+from Database.userInformation import createConnectionAndCursor
 
 def createUserTable(username: str, email: str, password: str) -> None:
 

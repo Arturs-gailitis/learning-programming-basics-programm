@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Any
 
-from userInformation import createConnectionAndCursor
+from Database.userInformation import createConnectionAndCursor
 
 def getCodeExamplePath(fileName = "") -> list[Path] | Path:
 

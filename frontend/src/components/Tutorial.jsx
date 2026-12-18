@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 import Variables from './tutorialSections/Variables.jsx'
 import Math from './tutorialSections/Math.jsx'
@@ -10,13 +10,22 @@ import Function from './tutorialSections/Function.jsx'
 import Array from './tutorialSections/Array.jsx'
 import Login from './Login.jsx'
 import Register from './Register.jsx'
+import Experimental from './Experimental.jsx'
+
+import {getExperimentalInfo} from '../API/apiConnection.js'
 
 import '../style/Tutorial.css'
+import '../style/TutorialSection.css'
 
 function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeResult, setCodeData, setErrorText }) {
 
     const [tutorialSection, setTutorialSection] = useState(0)
     const [userRegisterState, setRegisterState] = useState(false)
+
+    const [experimentalSize, setExperimentalSize] = useState(0)
+    const [experimentalCodes, setExperimentalCodes] = useState([])
+    const [experimentalValueCount, setExperimentalValueCount] = useState([])
+    const [experimentalFiles, setExperimentalFiles] = useState([])
 
     const titles = [
         'Mainīgie un printēšana',
@@ -28,6 +37,19 @@ function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeR
         'Funkciju definēšana un izmantošana',
         'Darbošanās ar masīvu'
     ]
+
+    // izpilda automātiski, kad mainās pamācības sekcija
+    useEffect(() => {
+
+        setExperimentalSize(0)
+        setExperimentalCodes([])
+        setExperimentalValueCount([])
+        setExperimentalFiles([])
+
+        if (tutorialSection > 0) {
+            getExpInfo(titles[tutorialSection - 1]);
+        }
+    }, [tutorialSection])
 
     // funkcija, kas izveido pamācību saturā visas vajadzīgās pogas
     function createTutorialContentButtons() {
@@ -57,6 +79,17 @@ function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeR
 
         setText(code)
         setTutorialState(false)
+    }
+
+    // iegūst no servera eksperimentālās daļas nepieciešamo info
+    async function getExpInfo(section) {
+        
+        const result = await getExperimentalInfo(section)
+
+        setExperimentalSize(result.length)
+        setExperimentalCodes(result.codes)
+        setExperimentalValueCount(result.valueCount)
+        setExperimentalFiles(result.fileNames)
     }
 
     // funkcija ar kuru ieliek uz ekrāna atbilstošo nodaļu
@@ -123,7 +156,30 @@ function Tutorial({ setTutorialState, userValid, setUserValid, setText, setCodeR
             )
 
         } else {
-            return showTutorialSection(tutorialSection)
+
+            let tutorialSectionPieces = []
+            let experimentalPieces = []
+
+            tutorialSectionPieces.push(showTutorialSection(tutorialSection))
+            
+            for (let i = 0; i < experimentalSize; i++) {
+
+                experimentalPieces.push(<Experimental key={i} sectionTitle={titles[tutorialSection - 1]} code={experimentalCodes[i]} valueCount={experimentalValueCount[i]} file={experimentalFiles[i]}/>)
+            }
+
+            tutorialSectionPieces.push(
+                <div className='Content'>
+
+                    <h2>Eksperimentālā daļa</h2>
+
+                    <div id='experimentalArea'>
+                        {experimentalPieces}
+                    </div>
+
+                </div>
+            )
+
+            return tutorialSectionPieces
         }
     }
 

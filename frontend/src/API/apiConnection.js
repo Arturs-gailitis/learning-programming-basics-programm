@@ -48,3 +48,37 @@ export async function createNewUser(username, email, password) {
 
     return result
 }
+
+// aizsūta pieprasījuu, ka vajag lai serveris atsūta eksperimentālās daļas informāciju pa konkrēto pamācības sekciju
+export async function getExperimentalInfo(sectionTitle) {
+    
+    const result = fetch(ApiAdress + '/experimental?sectionTitle=' + encodeURIComponent(sectionTitle), {
+        method: 'GET',
+    }).then(response => response.json())
+
+    return result
+}
+
+// aizsūta pieprasījumu, ka vajag iegūt vērtības, kuras varēs nomainīt eksperimentālajā daļā
+export async function getExperimentalCodeValues(file, valueCount) {
+    
+    const result = fetch(ApiAdress + '/experimentalValues?fileName=' + file + "&valueCount=" + valueCount, {
+        method: 'GET',
+    }).then(response => response.json())
+
+    return result
+}
+
+// aizsūta pieprasījumu, ka vajag nomainīt konkrētu eksperimentālās daļas kodu un arī iegūt rezultātu
+export async function runExperimentalCode(newValues, code) {
+    
+    const result = fetch(ApiAdress + '/experimental', {
+        method: 'POST',
+        headers: {
+            'Content-type': 'application/json'
+        },
+        body: JSON.stringify({newValues, code})
+    }).then(response => response.json())
+
+    return result
+}

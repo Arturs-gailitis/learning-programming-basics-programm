@@ -1,0 +1,46 @@
+/* atbild par konkrēto eksperimentālās daļas piemēra lauku */
+.experimentalSection {
+    max-width: 50%;
+    width: auto;
+    min-height: 100px;
+    height: auto;
+    box-sizing: border-box;
+    padding-top: 10px;
+    padding-right: 8px;
+    padding-left: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border: 2px solid #c3cad3;
+    border-radius: 6px;
+}
+
+/* atbild par eksperimentālās daļas koda laukumu, skatoties pēc pamācības koda laukumu */
+.experimental {
+    display: flex;
+    justify-self: center;
+    min-width: 75%;
+    max-width: 85%;
+    width: auto;
+    max-height: 400px;
+    height: auto;
+    padding-right: 10px;
+    line-height: 10px;
+}
+
+/* skatās par eksperimentālaš daļas visu ievades daļu no piemēra */
+.experimentalInputZone {
+    display: block;
+    margin-left: 50px;
+    padding-right: 50px;
+}
+
+/* skatās par eksperimentālās daļas katru ievades pāri */
+.experimentalInputLine {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    font-family: 'Times New Roman', Times, serif;
+    color: black;
+}

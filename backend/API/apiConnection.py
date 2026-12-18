@@ -1,6 +1,8 @@
 from language.code_reader import readFile, getPrintedResult, createVariableInfo, getError, getErrorLine
 from language.codeWritter import writeCode, deleteCode
+from language.experimental import *
 from Database.userInformation import verifyUser, createUserInfo
+from Database.codeExamples import getSectionExampleInfo
 
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -21,6 +23,10 @@ class CreateUser(BaseModel):
     username: str
     email: str
     password: str
+
+class ExperimentalCode(BaseModel):
+    newValues: list[str]
+    code: list[str]
 
 def main() -> FastAPI:
 
@@ -142,6 +148,74 @@ def main() -> FastAPI:
         return {
             "result": resultStatuss,
             "errorMessage": errorMessages
+        }
+
+    @mainAPI.get("/experimental")
+    def getExperimentalInfo(sectionTitle: str) -> dict[str, Any]:
+
+        """
+            nodrošinas, ka ieslēdzot pamācību, tiks iedota pareizā informācija par eksperimentālo daļu
+        """
+
+        result = getSectionExampleInfo(sectionTitle)
+
+        lenght = len(result)
+        
+        codes = []
+        valuableCount = []
+        fileNames = []
+
+        for l in range(lenght):
+
+            resultElement = result[l]
+
+            codes.append(getCodeText(resultElement[3]))
+            valuableCount.append(resultElement[2])
+            fileNames.append(resultElement[3])
+
+        return {
+            "length": lenght,
+            "codes": codes,
+            "valueCount": valuableCount,
+            "fileNames": fileNames
+        }
+
+    @mainAPI.get("/experimentalValues")
+    def getExperimentalValues(fileName: str, valueCount: int) -> dict[str, list[str]]:
+
+        """
+            nodrošina, ka katra ekspermentālā daļa iegūst sākuma mainīgo vērtības
+        """
+
+        values = getCodeVariableValue(fileName, valueCount)
+
+        return {
+            "values": values
+        }
+
+    @mainAPI.post("/experimental")
+    def runExperimentalCode(request: ExperimentalCode) -> dict[str, str]:
+
+        """
+            nodrošina, ka tiek mainīta ekspermentālās daļas koda piemērs
+        """
+
+        newValues = request.newValues
+        code = request.code
+
+        changedCodeLines = changeExperimentalCode(newValues, code)
+
+        changedCode = ""
+
+        for l in range(len(changedCodeLines)):
+
+            if l == 0:
+                changedCode = changedCodeLines[l]
+            else:
+                changedCode = changedCode + "\n" + changedCodeLines[l]
+
+        return {
+            "code": changedCode
         }
 
     return mainAPI
